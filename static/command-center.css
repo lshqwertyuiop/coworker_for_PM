@@ -1,0 +1,71 @@
+#agents #ccEntry{flex:none;text-align:left;padding:11px 14px;margin-bottom:12px;border:1px solid #466258;border-radius:10px;background:#233a31;color:#baefd9;font-weight:650}
+#ccBadge:not(:empty){float:right;border-radius:14px;padding:1px 8px;background:#ffd183;color:#372517}
+:is(#ccCenter,#ccModal){box-sizing:border-box;position:fixed;inset:0;margin:auto;border:1px solid #41464b;background:#191b1e;color:#eee;border-radius:18px;padding:0;font:14px/1.65 "Microsoft YaHei",system-ui;box-shadow:0 24px 80px #0007;overflow-wrap:anywhere;color-scheme:dark}
+:is(#ccCenter,#ccModal)::backdrop{background:#07090bc9}
+#ccCenter[open]{display:flex;flex-direction:column;width:min(1140px,96vw);height:92dvh;overflow:hidden}
+:is(#ccCenter,#ccModal) header,#ccCenter nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ccCenter>header,#ccCenter>nav{padding:14px 22px;border-bottom:1px solid #34383b}
+:is(#ccCenter,#ccModal) strong{font-size:19px;margin-right:auto}
+:is(#ccCenter,#ccModal) :is(button,input,select,textarea){box-sizing:border-box;font:inherit;border:1px solid #41454a;background:#292c31;color:#ebeeee;padding:7px 12px;border-radius:9px;max-width:100%;white-space:normal}
+:is(#ccCenter,#ccModal) button{cursor:pointer}
+:is(#ccCenter,#ccModal) button:hover,#ccCenter .active{border-color:#8fcebc;background:#243d36;color:#c4f6e5}
+:is(#ccCenter,#ccModal) button.use{background:#a5e8ce;color:#12372d;font-weight:650}
+#ccCenter button:disabled{opacity:.45;cursor:default}
+#ccGrid{display:grid;grid-template-columns:28% minmax(0,1fr);min-height:0;flex:1}
+#ccList,#ccRun{padding:20px 24px;overflow:auto;scrollbar-width:thin}
+#ccList{background:#202226;padding:16px;border-right:1px solid #393c40}
+#ccList button{width:100%;display:block;margin:6px 0;text-align:left}
+#ccList h4{color:#ced5d8;margin:12px 0}
+#ccRun :is(h2,h3){margin:0 0 10px}
+#ccRun b,#ccPrivacy{color:#abefd5}
+#ccRun progress{width:100%;display:block;accent-color:#98ddbf;height:6px;margin:12px 0}
+:is(#ccCenter,#ccModal) small{display:block;color:#b6bec6;font-size:13px}
+#ccRun nav,#ccRun p{margin:12px 0}
+#ccRun form{padding:20px;border-radius:14px;background:#292722;border:1px solid #655638;margin:20px 0}
+#ccRun form :is(h3,b){color:#ffd18b}
+#ccRun .ccChoice{border-top:1px solid #524b40;margin-top:12px;padding-top:10px}
+#ccRun .ccWarn,#ccAlert,#ccMessage{color:#ffb296}
+#ccAlert:not(:empty){padding:8px 24px;background:#412921}
+#ccView{white-space:pre-wrap;line-height:1.9;padding:18px;background:#23262a;border-radius:12px}
+#ccView iframe{width:100%;height:325px;border:0;border-radius:10px;background:white}
+#ccLog{padding:15px 0;color:#b8c1ca;font-size:13px}
+#ccLog summary{cursor:pointer}
+#ccModal{width:min(470px,93vw);padding:24px}
+:is(#ccCenter,#ccModal) :is(input:not([type=checkbox],[type=radio]),textarea,select){display:block;width:100%;margin:8px 0}
+:is(#ccCenter,#ccModal) label{display:block;margin-top:10px}
+:is(#ccCenter,#ccModal) textarea{min-height:90px}
+@media(max-width:720px){
+ #ccGrid{grid-template-columns:100%;grid-template-rows:24% 76%}
+ #ccCenter>header,#ccCenter>nav,#ccList,#ccRun{padding:9px}
+ #ccCenter button{padding:6px;font-size:13px}
+ #ccPrivacy{order:3;width:100%}
+}
+#ccCenter header,#ccModal header{height:auto}
+#ccCenter [hidden],#ccModal [hidden]{display:none!important}
+#ccCenter::backdrop{background:#111316}
+#ccRun summary,#ccModal summary{cursor:pointer;color:#bbc3cb;padding:9px 0;font-size:13px}
+#ccRun .ccChoice label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ccRun .ccChoice select{width:auto;flex:none;max-width:57%;margin:0}
+#ccRun .ccOption{background:#343434;padding:8px 14px;border-radius:9px;cursor:pointer}
+#ccRun .ccOption:has(:checked){background:#244439;color:#b8f4dc}
+#ccRun input{accent-color:#88dcbc}
+#ccRun form button{margin-top:12px}
+#ccRun form details{margin-top:4px}
+#ccRun form .ccWarn:empty,#ccView:empty,#ccMessage:empty{display:none}
+#ccRun #ccMore{margin:12px 0;border-bottom:1px solid #373a3f;padding-bottom:6px}
+#ccRun>button{margin:10px 8px 0 0}
+#ccModal hr{border:0;border-top:1px solid #393c40;margin:18px 0}
+#ccModal form>button{margin:5px 4px 0 0}
+#ccRun .ccEmpty{text-align:center;margin:12vh auto}
+#ccRun .ccEmpty small{margin:32px 0 8px}
+#ccRun .ccEmpty h2{margin-bottom:20px}
+#ccGrid:has(.ccEmpty){grid-template-columns:1fr;grid-template-rows:1fr}
+#ccGrid:has(.ccEmpty) #ccList{display:none}
+@media(max-width:720px){
+ #ccCenter[open]{width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:0;border-radius:0}
+ #ccRun form{padding:13px;margin:12px 0}
+ #ccCenter header strong{font-size:16px}
+ #ccCenter header{gap:5px}
+ #ccCenter header button{font-size:12px}
+ #ccRun h2{font-size:18px}
+}

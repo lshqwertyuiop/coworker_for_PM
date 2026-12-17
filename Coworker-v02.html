@@ -1,0 +1,1665 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Coworker | 产品工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121d;color:#edeef9;font:14px/1.6 "Microsoft YaHei",sans-serif;--g:#86ecc0;--y:#ffd580;--mut:#9ea6c2}main{max-width:min(1650px,calc((100dvh - 205px)*1.564));margin:auto;padding:0 12px;min-width:min(100%,950px)}header,footer,.row,nav,.tools{display:flex;align-items:center;gap:12px}header{height:66px}b.brand{font:900 23px/1 Consolas,monospace;letter-spacing:-1px}small{font-size:12px;color:var(--mut)}.right{margin-left:auto}button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none;background:#26293c;border:1px solid #41445c;padding:7px 12px;border-radius:7px}button:not(.zone):not(.tag):hover,a:hover{background:#393b56;color:#fff}button:focus-visible,a:focus-visible{outline:2px solid var(--y)}button.mark{color:var(--y);border-color:#6c553d;background:#372d28}.tools{gap:7px}.tools button{padding:6px 10px}#logo{width:34px}canvas{image-rendering:pixelated;display:block}#world{width:100%}#shell{border:2px solid #53546d;overflow:hidden;border-radius:9px;background:#161928;box-shadow:0 14px 55px #0005}#pan{overflow:auto;scrollbar-color:#6f758d #252436}#room{position:relative;min-width:900px}.tag{position:absolute;border-radius:2px;transform:translate(-50%,-50%);padding:1px 5px;color:var(--g);font:bold clamp(10px,0.88vw,14px)/1.4 "Microsoft YaHei",sans-serif;background:#211d2bf2;white-space:nowrap;box-shadow:0 2px #33243855;border:1px solid #51455a}.tag.sel{color:#211b27!important;background:var(--y);border-color:#211b27;z-index:4}.tag::before{content:'';display:inline-block;background:currentColor;width:5px;height:5px;vertical-align:middle;margin-right:5px}.tag.sub{color:#d9ddf4}.tag.warn{color:var(--y)}.hide .tag:not(.sel){display:none}nav{padding:9px 15px;background:#1e2031;font-size:12px;flex-wrap:wrap}nav span{color:#aab1c8}em{font-style:normal;color:var(--g)}i{color:var(--y);font-style:normal}nav button{font-size:12px;padding:2px 8px}footer{padding:10px 3px;color:var(--mut);font-size:12px}#panel{position:fixed;width:min(394px,95vw);top:12px;bottom:12px;right:12px;background:#202235;box-shadow:0 0 40px #0006;border:1px solid #595c77;border-radius:14px;overflow:auto;padding:21px;z-index:10}#panel h2{margin:14px 0 0}h3{font-size:15px;margin:16px 0 8px}.block{background:#161828;border:1px solid #383b52;padding:13px;border-radius:8px;margin:10px 0;line-height:1.8}.block button{margin-top:9px}#panel .row{flex-wrap:wrap}#panel a{display:inline-block}#panel p{color:#bdc4dc}#panel #x{font-size:20px;line-height:1}#list button{display:flex;justify-content:space-between;text-align:left;width:100%;margin:6px 0}#zoom{min-width:38px}#room canvas{touch-action:pan-x pan-y}#shell:fullscreen{overflow:auto;display:flex;flex-direction:column;justify-content:center}#shell:fullscreen #pan{flex:none}#shell:fullscreen #room{max-width:calc((100vh - 72px)*1.564);margin:auto}#shell:fullscreen #panel{position:fixed}#shell:fullscreen nav{justify-content:center}
+@media(max-width:850px){main{padding:0 5px}header{gap:6px;height:57px}header small,footer small,#wide,#labels{display:none}b.brand{font-size:17px}#logo{width:25px}.tools{gap:3px}.tools button,header a{font-size:11px;padding:5px}#room{min-width:940px}nav{gap:8px}nav .right{width:100%;margin:0}footer{font-size:11px}}
+.zone{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--c);box-shadow:0 2px 0 #211e32,0 0 0 3px #242235;background:#252234;padding:2px 9px;border-radius:1px;font-size:clamp(11px,1vw,15px);font-weight:bold;color:#fff6e3;white-space:nowrap}.zone span{color:var(--c);font:700 12px monospace;margin-right:7px}.tag{font-size:clamp(10px,.8vw,13px);font-weight:500;padding:0 4px}.tag::before{width:4px;height:4px}.zone span{font-size:inherit}#room{min-width:990px}#pan{max-height:calc(100dvh - 160px)}#shell:fullscreen #pan{max-height:calc(100dvh - 62px)}@media(max-width:640px){#room{min-width:960px}.zone{font-size:11px}.tag{font-size:10px}}
+.zone{border-color:#755748;background:#342c32;color:#ffeed5;box-shadow:0 2px 0 #251d27,0 0 0 2px #7e5945;font-size:clamp(11px,.94vw,15px)}.zone:last-child{background:#603f35;border-color:#ffe6a2}.tag{background:#372e35e8;color:#d6f3d6}.tag.sub{color:#e6d9cc}.tag.warn{color:#ffe084}footer a{font-size:12px;padding:1px 6px}
+
+.zone,.zone:last-child{background:rgba(33,34,45,.58);border:1px solid #fff9dc9c;box-shadow:0 2px 4px #241a292e;border-radius:6px;color:#fffcec;font:600 14px/1.5 "Microsoft YaHei";padding:3px 10px;backdrop-filter:blur(3px);text-shadow:0 1px 2px #211a25}
+.zone span{display:none}
+.tag{font-size:11px;opacity:.9;font-weight:400;background:#25212abc;box-shadow:none;border:0;border-radius:4px;padding:1px 6px}
+.zone:after{content:'';position:absolute;left:-24px;top:50%;width:20px;height:18px;border-left:1.5px solid white;border-top:1.5px solid white;transform:skew(-30deg);filter:drop-shadow(0 1px 1px #383024)}
+.zone:before{content:'';position:absolute;left:-32px;top:calc(50% + 15px);width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 1px 2px #433521}
+
+@media(min-width:851px) and (max-height:820px){header{height:50px}#pan{max-height:calc(100dvh - 160px)}}#flow{display:flex;justify-content:safe center;gap:5px;align-items:center;overflow:auto;padding:9px 12px;background:#191c2d;white-space:nowrap;color:#8088a7}
+#flow button{font-size:12px;padding:4px 10px;border-radius:5px;background:transparent;border-color:transparent;color:#afb4cb}
+#flow .now,.zone.now{background:#473632;color:#ffdd96;border-color:#eca95d}
+#flow .done{color:#86ecc0}#flow button:hover{background:#34394e}
+#flow strong{color:#f0f1ff;font: bold 13px Consolas;margin-right:8px}
+#panel button{margin:4px 3px 4px 0}#panel .right{margin-left:auto}
+#panel select,#panel textarea{font:inherit;width:100%;background:#101324;color:white;border:1px solid #50556e;padding:8px;border-radius:6px;margin:6px 0}
+.tag{white-space:nowrap}.zone:last-child{color:#ffe9b8}
+@media(max-width:1150px){.tag{font-size:10px;padding:1px 3px}.zone,.zone:last-child{font-size:12px;padding:2px 6px}}
+@media(max-width:520px){nav #event,nav span{display:none}header{flex-wrap:wrap;height:auto;padding:9px 0}#pan{max-height:62dvh}}
+</style><style>#room .tag.travel{z-index:5;pointer-events:none;background:#212331dc;color:#fff2d3;font-size:10px}#room .tag{white-space:nowrap}#teamGrid button{min-width:0}#teamGrid button small{white-space:nowrap}</style></head><body><main>
+<header><canvas id="logo" width="24" height="24"></canvas><b class="brand">Coworker</b><small> /　产品工作室　 /　 C · 中央评审厅</small><div class="tools right"><button hidden id="ccOffice">审批</button><button class="mark" id="review">◆ 待决策 1</button><button id="roster">员工 18</button><button id="track">需求列表</button></div></header>
+<div id="shell"><div id="pan"><div id="room"><canvas id="world" width="960" height="614" aria-label="像素办公室，可点击员工、工位和决策会议室"></canvas></div></div>
+<div id="flow"></div><nav><em>● AI 同事 8 · 工位 18</em><i id="count">◆ 待确认 1</i><span>区域 9</span><span>│</span><span id="event" style="color:#efe6d8">信息采集助手整理了订单评审纪要</span><div class="tools right"><button id="labels">隐藏名牌</button><button id="stop">Ⅱ 暂停</button><button id="zoom">放大</button><button id="wide">⛶ 全屏</button></div></nav>
+<aside id="panel" hidden><div class="row"><small> COWORKER　 /　 1F</small><button id="x" class="right" aria-label="关闭">×</button></div><div id="content"></div></aside></div>
+<footer>V0.4　　点击需求管理中心查看台账 · 点击工位进入需求讨论 · 会议室审核变更<small class="right">本地演示　·　飞书 / GitLab / Jira 均为模拟数据</small></footer></main>
+<script>
+const cowStore=(()=>{
+  const boot=/*COW_DATA*/null
+  const entries=new Map()
+  for(const [key,[rev,items]] of Object.entries(boot||{})){
+    const body=JSON.stringify(items)
+    entries.set(key,{rev,body,saved:body})
+  }
+  const dirty=()=>[...entries.values()].some(e=>e.body!==e.saved||e.busy)
+  const status=()=>{
+    if(!boot)return
+    const issue=[...entries.values()].find(e=>e.error)?.error
+    const label=issue||(dirty()?'正在保存…':'SQLite 已保存')
+    for(const id of ['storageNote','dbHome','saveInfo']){
+      const el=document.getElementById(id)
+      if(el)el.textContent=label+' · '+(window.cowAI||'模拟 AI')
+    }
+    const warning=document.getElementById('dbWarning')
+    if(warning){warning.hidden=!issue;warning.textContent=issue||''}
+  }
+  async function flush(key,e){
+    if(e.busy||e.conflict||e.body===e.saved)return
+    const body=e.body
+    e.busy=true
+    status()
+    try{
+      const res=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:'{"key":'+JSON.stringify(key)+',"rev":'+e.rev+',"items":'+body+'}',signal:AbortSignal.timeout(10000)})
+      if(!res.ok){
+        e.conflict=res.status===409
+        throw Error(e.conflict?'其他页面已更新，当前改动未保存。请导出备份后刷新':'保存失败')
+      }
+      e.rev=(await res.json()).rev
+      e.saved=body
+      e.error=''
+    }catch(err){
+      e.error=e.conflict?err.message:'未保存，请检查本地服务或导出备份 · 5 秒后重试'
+    }finally{
+      e.busy=false
+      status()
+      if(!e.conflict&&e.body!==e.saved) setTimeout(()=>flush(key,e),e.error?5000:0)
+    }
+  }
+  addEventListener('beforeunload',event=>{if(dirty()){event.preventDefault();event.returnValue=true}})
+  addEventListener('DOMContentLoaded',status)
+  return {
+    online:!!boot,
+    read(key){return boot?entries.get(key)?.body:localStorage.getItem(key)},
+    write(key,items){
+      const body=JSON.stringify(items)
+      if(!boot)return localStorage.setItem(key,body)
+      if(!entries.has(key))entries.set(key,{rev:0})
+      const e=entries.get(key)
+      e.body=body
+      flush(key,e)
+    },
+    download(){
+      const data={}
+      for(const key of ['coworker.ledger.v1','coworker.inventory.chat.v1'])data[key]=JSON.parse(this.read(key)||'[]')
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+      a.download='coworker-'+Date.now()+'.json'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+    }
+  }
+})()
+async function askCoworker(request,offline){
+  if(!cowStore.online)return offline()
+  const res=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(request),signal:AbortSignal.timeout(610000)})
+  if(!res.ok)throw Error('AI 请求失败')
+  const result=await res.json()
+  if(typeof result.text!=='string')throw Error('回复无效')
+  return result
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),W=$('world'),F=Math.floor,S=Math.sin,C=Math.cos,K='#292338',white='#fff4d5',M='#7de8bb',Y='#ffcc65',pal=['#bc6051','#c39a4e','#618e83','#8278ae','#668dba','#d1856a']
+let g=W.getContext('2d'),t=0,seed=51,paused=false,last=0,selected=-1,zoom=false
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(F(x),F(y),F(w),F(h))}
+function b(x,y,w,h,k,stroke=K){r(x-1,y-1,w+2,h+2,stroke);r(x,y,w,h,k)}
+function bevel(x,y,w,h,k,top='#ffffff54',bottom='#20172d66'){b(x,y,w,h,k);r(x,y,w,2,top);r(x,y+h-3,w,3,bottom);r(x,y,1,h,'#ffffff36');r(x+w-2,y,2,h,'#00000022')}
+function oval(x,y,w,h,k){for(let j=-h;j<=h;j++){let l=F(w*Math.sqrt(1-j*j/h/h));r(x-l,y+j,l*2+1,1,k)}}
+function line(x,y,X,V,k){let n=Math.max(1,Math.abs(X-x),Math.abs(V-y));for(let i=0;i<=n;i++)r(x+(X-x)*i/n,y+(V-y)*i/n,1,1,k)}
+function text(x,y,s,k,size=7){g.font='bold '+size+'px monospace';g.fillStyle=k;g.fillText(s,F(x),F(y))}
+function light(x,y,size,rgb){let q=g.createRadialGradient(x,y,0,x,y,size);q.addColorStop(0,rgb);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(x-size,y-size,size*2,size*2)}
+function shade(x,y,w,h){r(x+3,y+3,w,h,'#44223735');r(x,y+2,w,h,'#44223735')}
+function pot(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);oval(2,0,11,3,'#57364962');bevel(-6,-10,12,10,'#a06953');bevel(-8,-12,16,4,'#d59060');for(let i=-3;i<4;i++){let X=i*3,V=-27+Math.abs(i)*3;line(0,-11,X,V,K);oval(X,V,4,5,'#1f3d41');oval(X,V-1,3,4,i%2?'#398464':'#54966b');r(X-2,V-4,3,2,'#9dca73');r(X,V,1,3,'#29614d')}g.restore()}
+g=$('logo').getContext('2d');b(1,6,22,16,'#e99b50');r(3,3,5,5,Y);r(16,3,5,5,Y);r(3,9,18,10,'#ffe0aa');r(6,11,2,5,K);r(16,11,2,5,K);r(10,16,4,2,K);r(10,6,3,4,'#ba6732');g=W.getContext('2d')
+function shelf(x,y){shade(x,y,35,47);bevel(x,y,34,46,'#916049');for(let j=0;j<3;j++){r(x+3,y+3+j*13,28,12,'#533a39');for(let i=0;i<7;i++){let h=6+rand()*5,X=x+4+i*4,V=y+15+j*13-h;r(X,V,3,h+1,pal[F(rand()*6)]);r(X,V+2,2,1,white)}r(x+2,y+15+j*13,30,1,'#efb478')}}
+const base=document.createElement('canvas');base.width=960;base.height=614
+const themes=[
+['#69cce8','#345772','#57768d','#91b6c8'],
+['#ffbc68','#a9704c','#dcaa77','#d59354'],
+['#74e6c2','#285954','#579384','#87c1a7'],
+['#ffda8b','#845642','#c18a64','#ebb570'],
+['#ff9db5','#9b5375','#df999d','#ffcdab'],
+['#c4a6ff','#625489','#9185b8','#c9b6ec'],
+['#cbe68e','#526242','#98a574','#ae784d'],
+['#89bcff','#343b5e','#535d7a','#8293b8'],
+['#ffde87','#83504c','#b27556','#ba6646']]
+const zones=[[0,86,293,149],[293,86,187,149],[480,86,185,149],[665,86,295,149],[729,235,231,190],[0,425,264,189],[696,425,264,189],[0,235,231,190],[360,266,240,185]].map(([x,y,w,h],id)=>({id,x,y,w,h}))
+const seats=[[83,172],[204,172],[346,170],[427,170],[532,170],[613,170],[720,172],[801,172],[878,172],[794,349],[887,349],[86,538],[180,538],[782,538],[875,538],[47,344],[115,344],[183,344],[480,358]]
+const paints=['#596678','#ac7759','#47736c','#886049','#ad746c','#796c89','#687653','#45536d']
+function art(x,y,w,h,k){bevel(x,y,w,h,'#f6ddad');r(x+3,y+3,w-6,h-6,k);oval(x+w*.7,y+8,4,4,'#ffe594');for(let j=0;j<w-6;j++){let H=F((h-7)*(.33+.24*S(j*.2)));r(x+3+j,y+h-3-H,1,H,'#537276');r(x+3+j,y+h-4-F(H*.65),1,F(H*.65)+1,'#365065')}}
+function sofa(x,y,w,k){shade(x,y,w,29);bevel(x,y,w,29,k);for(let i=0;i<3;i++)bevel(x+4+i*F((w-8)/3),y+7,F((w-8)/3)-1,17,k);bevel(x,y,w,9,k);for(let a of [x-2,x+w-6])bevel(a,y+6,8,21,k);b(x+8,y+9,12,10,'#f4c178');r(x+10,y+11,8,3,'#fff1af')}
+function sideboard(x,y,w){shade(x,y,w,25);bevel(x,y,w,24,'#9c6149');bevel(x-1,y-3,w+2,10,'#e3ae79');for(let u=0;u<3;u++){let W=F(w/3);bevel(x+u*W,y+8,W-1,15,'#b67d56');r(x+u*W+W/2-3,y+11,6,2,'#ffe3a0')}}
+function files(x,y){for(let q=0;q<3;q++)bevel(x+q%2*2,y-q*4,18,4,['#75ada8','#f3d792','#fff4df'][q])}
+function easel(x,y,k){for(let a of [-1,1])line(x,y-51,x+a*18,y,K);bevel(x-17,y-46,34,37,white);r(x-14,y-43,28,30,k);oval(x+6,y-36,5,5,Y);for(let j=0;j<23;j++)r(x-13+j,y-15-F(13*S(j/7)),1,F(13*S(j/7)), '#437879');bevel(x-19,y-10,38,4,'#a86846')}
+function decorate({id,x,y,w,h}){
+if(id===8)return
+g.save();g.translate(x,y)
+let accent=themes[id][0],tone=paints[id],floor=['#b8b7ae','#dbb78f','#c2c7ab','#e1ba89','#e3be9e','#c7bcb1','#cbb38a','#9ca7ab'][id],plank=[1,3,4,6].includes(id)
+r(0,0,w,h,floor)
+for(let j=37;j<h-3;j+=10){r(0,j,w,1,'#53354325');r(0,j+1,w,1,'#fff7c735');for(let u=plank?(j%20===7?12:33):0;u<w-2;u+=plank?44:13)r(u,j,1,Math.min(10,h-j), '#62424b28')}
+bevel(1,1,w-2,37,tone);for(let i=5;i<w-2;i+=10)r(i,4,1,31,'#fff5ce14');r(1,37,w-2,5,'#48263e44');r(1,2,w-2,2,'#ffe7ad88')
+let exit=id===0?260:id===3?34:w/2
+for(let a of [1,w-5]){bevel(a,1,4,h-3,'#745859');r(a+1,3,1,h-6,'#efca9a')}
+for(let a of [1,exit+22]){let width=a===1?exit-23:w-exit-23;if(id<4){bevel(a,h-9,width,8,'#916955');r(a,h-8,width,1,'#ffe7b4')}else bevel(a,h-8,width,7,'#946850')}
+if(id>=4){bevel(1,h-8,w-2,7,'#946850');let e=id===6||id===4?1:w-5;r(e,h*.63-16,5,38,'#dbc298');for(let j of [-18,22])b(e-1,h*.63+j,6,4,'#b48a68')}
+if(id===0){monitor(11,6,58,28,0);monitor(224,6,57,28,1);lamp(83,2,accent);lamp(207,2,accent);carpet(13,69,264,46,'#698898');pot(18,71,.74);pot(273,69,.76)}
+if(id===1){for(let X of [9,143]){bevel(X,7,35,25,'#e9c095');for(let j=0;j<6;j++)r(X+4+j%3*10,11+F(j/3)*10,7,7,[white,M,Y,'#ec8978'][j%4])}carpet(17,68,153,45,'#c48355');pot(18,65,.65)}
+if(id===2){monitor(9,7,36,24,2);monitor(140,7,36,25,0);carpet(16,68,154,45,'#699783');pot(164,65,.7)}
+if(id===3){shelf(10,8);shelf(w-46,8);lamp(68,2,Y);lamp(w-68,2,Y);carpet(59,65,176,50,'#ac654e');cabinets(246,74);files(253,71);pot(28,101,1.2)}
+if(id===4){g.save();g.scale(.875,1);art(16,5,41,28,'#e59992');art(205,5,42,28,'#86bdc8');for(let i=0;i<7;i++)r(80+i*15,39,15,6,['#c76967','#ec9d65','#ffda79','#87be97','#69aaa9','#6983cb','#947caa'][i])
+oval(130,118,94,38,'#f0c9a4');oval(130,118,88,34,'#bd8071');easel(29,94,'#efa69a');easel(234,118,'#90bdcf');sideboard(88,58,84);for(let j=0;j<6;j++)b(94+j*12,51,7,8,pal[j]);pot(229,168,.87);g.restore()}
+if(id===5){board(10,4);board(189,4,2);carpet(43,91,176,59,'#8f829b')
+bevel(83,44,97,35,'#f6edce');for(let j=0;j<4;j++){let X=89+j*23;r(X,58,17,1,K);b(X,51+9*(j%2),12,9,[M,Y,'#c0adfb','#fc9679'][j]);if(j<3)line(X+12,56+j%2*9,X+23,65-j%2*9,K)}
+for(let X of [17,222]){bevel(X,53,24,39,'#494252');r(X+3,56,18,30,white);for(let q=0;q<4;q++){r(X+5,59+q*6,4,4,q===3?'#da6954':'#589f86');r(X+11,60+q*6,8,2,'#968e9f')}}pot(23,154,1.1)}
+if(id===6){g.save();g.translate(16,0);for(let X of [9,44,153,188])shelf(X,6);lamp(86,2,Y);lamp(145,2,Y);carpet(25,88,181,62,'#768556');sofa(80,49,70,'#82946c');pot(27,93,1.1);pot(207,105,.94);g.restore()}
+if(id===7){monitor(8,5,52,28,1);monitor(170,5,52,28,2);monitor(68,43,94,37,0);carpet(24,92,181,57,'#55647a');for(let X of [13,192]){bevel(X,44,25,54,'#40445a');for(let q=0;q<8;q++){bevel(X+2,47+q*6,21,5,'#212737');r(X+5,48+q*6,11,1,'#85869b')}}}
+g.restore()}
+function ring(){
+g.save();g.translate(480,357)
+oval(3,8,121,86,'#472c393d');oval(0,0,119,85,'#946a53');oval(0,0,116,83,'#f8d593');oval(0,0,111,79,'#588980');oval(0,0,105,75,'#adbd99');oval(0,0,103,73,'#426f69')
+for(let i=-119;i<=119;i++){
+if(Math.abs(i)<25||Math.abs(i)>113)continue
+let H=F(84*Math.sqrt(1-i*i/14400))
+for(let j of [-1,1]){let y=j*H;r(i,y-24,1,24,'#a6e6ef69');r(i,y-26,1,3,'#374653');r(i,y-25,1,1,'#e2f6f1');r(i,y-1,1,3,'#374653');if([25,56,88,113].includes(Math.abs(i)))r(i,y-25,2,26,'#414452');if(i%18===0)line(i,y-18,i-4,y-11,'#e8faf499')}}
+for(let i=0;i<8;i++){let a=(i+.5)*Math.PI/4,x=F(C(a)*83),y=F(S(a)*55);oval(x+1,y+4,14,9,'#18283780');bevel(x-11,y-10,22,16,'#c67550');bevel(x-11,y+(y<0?-13:2),22,7,'#87474a')}
+for(let [yy,w,h,k] of [[6,66,44,K],[5,64,43,'#965740'],[0,65,43,K],[-1,64,42,'#ffdb93'],[-1,61,40,'#d99a62']])oval(0,yy,w,h,k)
+for(let X of [-37,21])for(let v of [-25,14]){b(X,v,15,10,white);r(X+2,v+3,10,1,'#8e9fa7');r(X+2,v+6,6,1,'#8e9fa7');oval(X-6,v+6,3,3,K);oval(X-6,v+5,3,2,white)}
+g.restore()}
+function common(){
+for(let y=86;y<614;y+=16)for(let x=0;x<960;x+=16){r(x,y,16,16,['#e1c8a2','#e6cda8','#dfc4a0'][F(rand()*3)]);r(x,y,16,1,'#7b554647');r(x,y,1,16,'#7b554642');r(x+1,y+1,15,1,'#fffadc66')}
+zones.forEach(decorate)
+ring()
+for(let x of [279,681]){for(let y of [315,415]){oval(x,y,27,11,'#5e3c3940');pot(x,y,1.54);pot(x+16,y+3,.81);pot(x-14,y+5,.63)}}
+carpet(282,488,157,106,'#af6753');sofa(299,495,121,'#809982');for(let x of [310,398]){bevel(x,565,22,20,'#966653');bevel(x-2,561,26,14,'#628076')}
+sideboard(328,534,65);files(341,532);pot(381,536,.54);b(366,531,6,6,white);r(367,531,4,2,'#6c4137');pot(289,577,1.06);pot(428,577,.86)
+bevel(600,485,71,67,'#67647a');bevel(604,489,63,59,'#8fb2b4');bevel(610,513,20,25,'#55607c');bevel(637,501,24,39,'#e5b576');b(640,505,16,11,K);r(642,507,12,6,M);b(611,531,17,6,'#465472');r(605,490,61,56,'#b9efff44');line(615,530,647,492,white);line(621,530,653,492,white);r(633,490,3,58,'#3d4857');text(616,498,'CALL',K)
+sideboard(523,573,150);bevel(529,547,27,27,'#454456');r(533,551,18,4,M);b(537,563,10,8,white);bevel(568,564,31,11,'#a7b1b8');r(580,557,4,11,'#525364');r(581,557,8,3,'#525364')
+for(let i=0;i<4;i++)b(609+i*10,562,7,10,pal[i]);pot(658,570,.68)
+carpet(451,576,58,35,'#63807b');text(464,599,'ENTRY',white,10)
+}
+
+function monitor(x,y,w,h,type){
+bevel(x,y,w,h,'#323147');r(x+2,y+2,w-4,h-4,'#192837')
+for(let i=0;i<9;i++){let X=x+5+i*F((w-8)/9),H=F(rand()*(h-12))+3
+if(type===0)r(X,y+h-H-4,3,H,i%2?M:'#61afe9')
+if(type===1){r(x+6,y+5+i*3,rand()*(w-14),1,i%3?M:Y)}
+if(type===2){let V=y+F(h*.5+S(i*2)*6);if(i)line(X-F((w-8)/9),y+F(h*.5+S((i-1)*2)*6),X,V,M);r(X-1,V-1,3,3,Y)}
+}}
+function board(x,y,k=0){
+bevel(x,y,65,32,'#f6e5bf');for(let i=0;i<4;i++){let X=x+4+i*15;r(X,y+4,12,3,pal[i]);for(let j=0;j<3;j++){if((i+j)%5===1)continue;r(X,y+9+j*6,11,5,['#e9b353','#83c2bb','#df8783','#b79ace'][(i+j+k)%4]);r(X+2,y+11+j*6,6,1,'#ffffff90')}}}
+function lamp(x,y,k){r(x,y,2,11,K);bevel(x-6,y+9,14,5,k);r(x-4,y+14,10,2,white);light(x,y+17,23,'#ffdf7b66')}
+function cabinets(x,y){shade(x,y,33,35);bevel(x,y,33,34,'#818597');for(let j=0;j<3;j++){bevel(x+1,y+1+j*10,31,9,'#b3b3b7');r(x+13,y+4+j*10,8,3,K);r(x+14,y+4+j*10,6,1,white)}}
+function carpet(x,y,w,h,k){b(x,y,w,h,k,'#3c243d88');r(x+2,y+2,w-4,h-4,'#ffdfa163');r(x+4,y+4,w-8,h-8,k);for(let i=7;i<w-6;i+=6){r(x+i,y+6,2,1,'#ffeebb77');r(x+i,y+h-7,2,1,'#ffeebb77')}}
+function background(){
+g=base.getContext('2d')
+r(0,0,800,472,'#ba865f')
+for(let y=118;y<472;y+=16)for(let x=0;x<800;x+=16){r(x,y,16,16,['#c59973','#c49671','#c99771','#c79974'][F(rand()*4)]);r(x,y,16,1,'#57394544');r(x,y,1,16,'#57394540');r(x+1,y+1,15,1,'#ffe09b45');for(let k=0;k<4;k++)r(x+rand()*14,y+rand()*15,1,1,'#5328371d')}
+r(0,0,800,119,'#393549');r(0,116,800,5,'#68535a');r(0,120,800,3,'#492c3f55')
+for(let y=0;y<113;y++)r(0,y,701,1,'rgb('+(132+F(y*.76))+','+(173+F(y*.37))+',226)')
+for(let x of [36,153,286,449,599]){let y=18+rand()*30;for(let i=0;i<5;i++){let h=rand()*9;r(x+i*10,y-h,16,h+3,'#e3e8f6');r(x+i*10,y-h,13,2,white)}}
+for(let j=0;j<3;j++)for(let x=-5;x<700;){let w=F(10+rand()*25),h=F(rand()*40+24-j*10),y=113-h,k=['#7889ac','#526180','#383c58'][j];r(x,y,w,h,k);r(x+2,y-4,w*.6,4,k);if(rand()>.62)r(x+w/2,y-17,2,18,k);r(x,y,w/4,h,'#25273d45');for(let i=0;i<w-4;i+=5)for(let v=4;v<h;v+=6)r(x+i+2,y+v,3,3,rand()>.94?'#ffce8c':'#aab2d344');x+=w+rand()*7}
+r(700,0,100,113,'#3b394f');for(let x=0;x<701;x+=58)r(x,0,x%116?4:12,117,'#242337');r(0,72,700,4,'#282639');r(0,111,705,6,K);r(0,0,800,4,'#65647c');r(0,4,800,3,K)
+for(let i=0;i<6;i++){for(let j=0;j<100;j++)r(12+i*116+j*.34,123+j,58,1,'#ffe69c1c')}
+bevel(716,55,68,61,'#7f8494');bevel(721,61,58,55,'#373548');for(let i=0;i<2;i++){bevel(723+i*27,62,26,52,'#60667b');r(725+i*27,66,4,42,'#808499')}
+b(730,42,39,10,K);text(738,50,'▲ 1F',M,8);b(737,26,25,10,'#e88b58');text(741,34,'EXIT',white);b(788,82,6,12,'#a8a5b2');r(790,84,2,3,Y)
+
+
+g.drawImage(base,0,0,800,119,0,0,960,86)
+oval(416,19,14,14,K);oval(416,19,12,12,'#fff6e9');for(let j=0;j<12;j++)r(416+10*C(j*.524),19+10*S(j*.524),1,2,K);r(0,86,960,528,'#b78c6c')
+common();g=W.getContext('2d')}
+background()
+const groups='信息采集中心 需求管理中心 需求分析中心 产品设计部 原型设计部 测试验收部 产品档案馆 研发协作部 评审会议室'.split(' ')
+const names='会议秘书 消息采集 需求管理 变更跟踪 需求分析 影响分析 PRD编写 业务规则 需求用例 HTML原型 交互规范 测试用例 验收跟踪 版本归档 知识管理 需求交付 研发联络 进度观察 评审会议室'.split(' ')
+const tasks='提取飞书纪要里的支付时限调整建议。|关联群聊中关于 VIP 时限的补充说明，支持手动录入。|将需求归入订单管理，维护优先级 P1。|跟踪每次审核和需求版本的变化。|整理普通用户与 VIP 的差异。|检查订单倒计时、自动取消与库存释放的影响。|修订飞书 PRD 第 3.2 节。|定义不同会员身份的支付截止时间。|描述支付成功和超时自动取消的用户路径。|更新订单详情页倒计时原型。|核对倒计时、超时弹窗与按钮状态。|验证截止前一秒及到期时的支付行为。|对照 PRD 验收并核对 Jira 缺陷邮件。|保存确认版快照，区分交付版本与线上版本。|记录时限调整的依据及保留 VIP 规则的原因。|整理 PRD、用例和 HTML 原型供研发读取。|汇总开发反馈，预留研发 AI 对话接口。|核对 GitLab Issue 和手动发布依据。'.split('|')
+const staffSeats=[0,2,4,6,9,12,14,16],staffNames=['信息采集助手','需求管理员','需求分析师','产品设计师','原型设计师','产品验收助手','产品知识助手','研发协作助手']
+for(let [a,b] of [[0,1],[13,14],[16,17]])[seats[a],seats[b]]=[seats[b],seats[a]]
+let people=names.map((name,i)=>{let grp=[0,0,1,1,2,2,3,3,3,4,4,5,5,6,6,7,7,7,8][i],rest=[4,13].includes(i)
+return {staff:staffSeats.includes(i),name:staffSeats.includes(i)?staffNames[grp]:name,i,x:seats[i][0],y:seats[i][1],rev:false,grp,rest}})
+for(let p of people.slice(0,18)){let e=document.createElement('button');e.className='tag'+(p.rest?' sub':p.i===5?' warn':'');e.innerText=p.name;if(!p.staff){e.hidden=true;e.disabled=true;e.className='unusedSeat'};e.style.left=p.x/9.6+'%';e.style.top=(p.y+43)/6.14+'%';e.onclick=()=>openJob(p.i);$('room').append(e);p.el=e}
+for(let z of zones){let e=document.createElement('button');e.className='zone';e.style.setProperty('--c',themes[z.id][0]);e.innerHTML='<span>0'+(z.id+1)+'</span>'+groups[z.id];e.style.left=(z.x+z.w/2)/9.6+'%';e.style.top=(z.id===8?354:z.y+20)/6.14+'%';e.onclick=()=>department(z.id);$('room').append(e);if(z.id===8)people[18].el=e}
+
+function avatar(x,y,i,rev,walk=false){
+let hair=['#623744','#342639','#884826','#44314b','#cd8046','#523645','#995539','#3c394c','#d29231','#984446','#302b3a','#69423b','#925b98','#696480','#32263e','#36313c','#428e99','#ae6651'][i],skin=i%3?'#f9c895':'#ffddb1'
+let a=F(S(t*3+i)*.78),h=y-24+a
+if(walk){oval(x,y,11,3,'#44314355');for(let z of [-1,1])b(x+z*4-2,y-6+z*F(S(t*12)*2),4,6,K)}
+b(x-7,h+14,15,10,pal[i%6]);r(x-2,h+14,5,4,white);r(x+3,h+21,5,3,'#0002')
+r(x-8,h-2,17,21,K);r(x-11,h+2,23,14,K);r(x-6,h-4,13,3,K);r(x-9,h,19,17,hair);r(x-6,h-3,13,5,hair);r(x-10,h+3,21,10,hair)
+if(i%5===1){oval(x-6,h-3,6,5,K);oval(x-6,h-3,5,4,hair);r(x-9,h,9,2,M)}
+if(i%5===4){b(x-13,h+5,5,13,hair);b(x+9,h+5,5,13,hair)}
+r(x-6,h,8,2,'#ffffff36');r(x-8,h+2,4,2,'#ffffff36');r(x+5,h+2,3,2,'#ffffff22')
+if(!rev){r(x-8,h+6,17,10,skin);r(x-6,h+16,13,2,skin);r(x-7,h+6,5,3,hair);r(x-2,h+5,4,2,hair);r(x+6,h+5,3,4,hair)
+for(let j of [-5,4]){r(x+j,h+10,2,(t+i*.3)%3.6<.16?1:3,K);r(x+j-1,h+13,4,1,'#ed9278')}r(x,h+15,2,1,'#9d5945')
+if(i%5===2){for(let k of [-7,2]){r(x+k,h+9,6,1,K);r(x+k,h+13,6,1,K);r(x+k,h+9,1,4,K);r(x+k+6,h+9,1,4,K)}}
+}else{r(x-8,h+13,17,3,'#0003');r(x-4,h+16,9,2,hair)}
+if(i%4===3){r(x-8,h-3,17,2,K);for(let j of [-12,9]){b(x+j,h+6,4,8,'#46465e');r(x+j+1,h+8,2,4,M)}}
+if(!walk)for(let z of [-1,1])b(x+z*8-2,h+22+F(S(t*10+i+z)),4,4,skin)
+}
+function desk(p){let {x,y,i,rev,rest}=p;let away=!p.staff||moving.some(m=>m.i===i)
+shade(x-31,y,62,32)
+for(let z of [-30,27])bevel(x+z,y+10,4,21,'#7b5041')
+bevel(x-31,y+12,62,14,'#87513f');bevel(x+13,y+16,15,12,'#b57a51');r(x+16,y+20,8,1,K)
+bevel(x-32,y,64,18,['#bf996a','#cf985e','#c3a070','#be8253','#dfae7b','#c49974','#ad754a','#97887a'][p.grp]);r(x-31,y+5,61,1,'#73433140');r(x-31,y+12,61,1,'#ffffff55')
+if([6,9,11,13].includes(i)){bevel(x-48,y+4,13,24,'#aba8af');for(let j=0;j<3;j++){bevel(x-47,y+5+j*7,11,6,'#d3cfd3');r(x-44,y+7+j*7,5,1,'#494352')}}
+if(!rev&&!away)avatar(x,y-2,i,false)
+if(!rev&&away)bevel(x-10,y-12,20,12,'#4c475c')
+let h=y+(rev?-10:2)
+b(x-3,h+13,6,5,'#454254');b(x-7,h+17,14,1,'#545568')
+bevel(x-15,h-1,30,16,'#464355')
+if(rev){r(x-13,h+1,26,12,'#1a2538');if(!away)for(let k=0;k<5;k++)r(x-11,h+2+k*2,4+(i+k*7+F(t*2))%16,1,[M,'#b4b6fc',Y][k%3]);b(x-10,y+13,21,4,'#827578')}
+else{r(x-12,h+3,24,1,'#282839');r(x-4,h+8,8,2,'#656177')}
+if(i%3){b(x+21,y+7,6,6,white);r(x+22,y+7,4,2,'#623c35');for(let k=0;k<3;k++)r(x+23+S(t*3+k),y+5-(t*7+k*4)%12,1,2,'#fff8dbb0')}
+else{r(x+19,y+7,11,8,white);r(x+20,y+8,7,1,'#9aa0ab');r(x+20,y+10,9,1,'#9aa0ab')}
+if(rev){oval(x,y+41,14,3,'#33203144');if(!away)avatar(x,y+39,i,true)
+for(let j of [-9,8])r(x+j,y+39,3,5,K);bevel(x-11,y+31,22,10,'#49475f');r(x-9,y+33,18,1,'#81788c')}
+if(selected===i){for(let a of [-1,1])for(let b of [-1,1]){let X=x+a*36,V=y+10+b*24;r(X-(a>0?8:0),V,10,2,Y);r(X,V-(b>0?8:0),2,10,Y)}}
+}
+function draw(){
+walkUpdate();g.drawImage(base,0,0)
+line(416,19,409,15,K);line(416,19,419,11,K);line(416,19,416+9*S(t*.5),19-9*C(t*.5),'#ca595d')
+for(let i=0;i<6;i++)r(102+(t*6+i*128)%708,15+i%3*8,3,1,"#ffffff88");let gap=F(27*Math.max(0,S(t*.72)-.3));r(900-gap,45,1+gap*2,37,'#262434');if(gap>5)r(901-gap,76,2*gap-1,6,'#675972')
+for(let p of people.slice(0,18))desk(p)
+for(let j=0;j<8;j++)for(let X of [13,192])r(X+18,283+j*6,3,2,S(t*5+j)>0?M:Y)
+for(let j=0;j<12;j++)r(75+j*7,310-F(5+4*S(t*2+j)),4,F(5+4*S(t*2+j)),j%2?M:Y)
+
+let X=477+145*S(t*.56);catX=props[9][0]=X;oval(X,470,12,3,'#51313855');g.save();g.translate(F(X),469);g.scale(C(t*.56)<0?-1:1,1);b(-10,-8,16,7,'#ed8b39');b(-2,-14,12,11,'#ffa949');for(let i of [-2,7]){b(i,-17,3,3,Y);r(i+2,-10,1,3,K);r(i-5,-2,3,2+F(S(t*11)),K)}r(2,-6,6,3,white);r(-13,-10+S(t*5),4,5,Y);g.restore()
+drawLife();for(let x of (stage<6?[480]:[])){let y=(x===480?327:147)+F(2*S(t*3));light(x,y,16,'#ffdd7255');b(x-6,y-7,12,13,Y);r(x-1,y-5,2,6,K);r(x-1,y+3,2,2,K)}
+for(let j=0;j<3;j++)r(541+S(t*2+j)*3,544-(t*6+j*4)%13,2,3,'#fff7dccc')
+}
+const outings=[
+[4,28,32,8,'评审',[[563,167],[570,211],[570,245],[470,245],[470,291],[448,308]]],
+[6,29,32,7,'评审',[[689,172],[699,212],[699,259],[490,259],[490,290],[512,308]]],
+[14,26,46,7,'阅读',[[750,538],[742,550],[681,550],[681,476],[451,476],[451,529],[361,526]]],
+[16,12,47,5,'咖啡',[[215,344],[215,359],[321,359],[321,467],[539,467],[539,539]]],
+[9,34,56,4,'查档',[[750,349],[749,358],[706,358],[706,403],[646,403],[646,474],[685,474],[685,545],[711,545],[711,481],[771,481]]],
+[12,30,55,4,'交流',[[213,538],[215,550],[306,550],[320,570]]],
+[0,41,53,4,'送件',[[235,172],[235,213],[260,213],[260,257],[387,257],[387,211],[387,176]]]
+].map(([i,phase,period,stay,act,points])=>{
+let length=0,path=[],p=people[i],a=[p.x,p.y]
+for(let b of points){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);path.push({a,dx,dy,l,start:length});length+=l;a=b}
+return {i,phase,period,stay,act,path,length,speed:52+i%5*3}
+})
+let moving=[],guide=false,evening=false,brew=-10,restTime=-10,notice='',until=-1,catX=0,petTime=-10
+const props=[
+[544,562,48,40,'冲一杯咖啡',()=>{brew=t;say('咖啡机开始研磨…')}],
+[326,506,54,31,'沙发 · 休息片刻',()=>{restTime=t;say('休息一下，听听办公室的动静')}],
+[422,510,25,54,'落地灯 · 切换日夜',()=>{evening=!evening;say(evening?'夜班模式 · 落地灯已点亮':'白天模式 · 恢复自然光')}],
+[754,454,81,53,'书架 · 查阅用例',()=>openVault(0)],
+[897,454,87,53,'书架 · 版本记录',()=>openVault(2)],
+[123,294,123,57,'监控屏 · 需求追踪',traceTask],
+[637,517,70,63,'电话亭 · 研发联络',()=>openJob(16)],
+[480,339,114,54,'会议桌 · 开始评审',reviewTask],
+[416,20,34,35,'时钟 · 暂停或继续',()=>$('stop').click()],
+[0,462,32,25,'摸摸猫',()=>{petTime=t;say('喵！')}]
+]
+function say(s){notice=s;until=t+3;$('event').textContent=s}
+function walkUpdate(){
+moving=[]
+for(let o of outings){
+let {i,phase,period,stay,act,path,length,speed}=o,dt=(t+phase)%period,trip=length/speed
+if(dt>2*trip+stay)continue
+let back=dt>trip+stay,stop=dt>=trip&&!back,d=Math.min(length,(back?2*trip+stay-dt:dt)*speed)
+let seg=path.find(s=>s.start+s.l>=d)||path.at(-1),f=(d-seg.start)/seg.l
+moving.push({i,act,stop,back,x:F(seg.a[0]+f*seg.dx),y:F(seg.a[1]+f*seg.dy),dx:seg.dx*(back?-1:1),dy:seg.dy*(back?-1:1)})
+}
+}
+function heart(x,y){
+for(let [j,w] of [3,4,3,2,1].entries())r(x-w,y+j,w*2,1,'#f35e77')
+r(x-3,y-1,2,1,'#ff7f90');r(x+1,y-1,2,1,'#ff7f90')
+}
+function flag(x,y,label){
+g.save();g.font='bold 10px Microsoft YaHei';let w=Math.ceil(g.measureText(label).width/2)+6
+b(x-w,y-13,2*w,16,'#252638f5');r(x-2,y+3,4,2,'#252638')
+g.fillStyle='#ffe7b6';g.textAlign='center';g.fillText(label,x,y-1);g.restore()
+}
+function drawLife(){
+for(let i of staffSeats){
+let p=people[i],m=moving.find(a=>a.i===i),e=p.el
+let status=!m?'在岗':m.back?'返回中':m.stop?m.act+'中':'去'+m.act
+if(status!==p.activity){
+p.activity=status
+let label=document.querySelector('[data-person="'+i+'"]')
+if(label)label.textContent=status
+e.classList.toggle('travel',!!m)
+}
+if(m||e.dataset.moved==='1'){
+e.style.left=(m?m.x:p.x)/9.6+'%'
+e.style.top=(m?m.y-34:p.y+35)/6.14+'%'
+e.dataset.moved=m?'1':'0'
+}
+}
+for(let m of moving.sort((a,b)=>a.y-b.y)){
+let {x,y,i,act,stop,back,dx,dy}=m,step=S(t*12+i)
+if(!stop)y-=F(Math.abs(step)*2)
+oval(x,y+1,10,3,'#42243742')
+g.save();g.translate(x,y);g.scale(dx<0?-.8:.8,.8)
+person(0,0,i,!stop&&dy<0&&Math.abs(dy)>Math.abs(dx),!stop)
+if(!stop){for(let k of [-1,1]){let a=k*step;r(k*8-1+a*2,-7,4,4,'#fbc88d');r(k*4-2,-2+a*2,5,3,K)}}
+if(act==='阅读'||act==='查档'||act==='送件'||act==='评审'&&!stop){bevel(-4,-9,13,9,act==='阅读'?'#7ac2a6':'#ffdc95');r(-2,-7,8,2,white);r(-2,-4,6,1,K)}
+if(act==='咖啡'&&(back||stop)){let h=stop?-10+3*S(t*3):-6;b(6,h,7,6,white);r(7,h,5,1,'#793e28')}
+g.restore()
+
+
+
+}
+if(evening){
+r(0,0,960,614,'#11174a55');r(0,0,960,83,'#17204477')
+for(let [x,y] of [[422,505],[263,250],[675,250],[765,478],[892,482],[480,356],[542,556]]){light(x,y,63,'#ffc65c99');light(x,y,14,'#fffedcaa')}
+for(let i=0;i<45;i++)r((i*337)%824,7+(i*51)%31,1,1,'#ffffdb')
+}
+let age=t-brew
+if(age>=3&&age<5&&notice.includes('研磨')){notice='咖啡好了！';until=t+2}if(age<5){light(544,559,24,'#ffcc71aa');r(532,551,19* Math.min(1,age/3),3,Y);if(age<3)r(543,557,2,8,'#7f492d')
+for(let j=0;j<5;j++)r(539+j*2+S(t*5+j)*2,550-(age*13+j*6)%27,2,4,'#fffbe3cd')
+flag(544,504,age<3?'研磨中…':'咖啡好了！')}
+if(t-restTime<5)for(let i=0;i<3;i++)text(343+i*9,505-(t*8+i*6)%20,'Z',white,9)
+if(t-petTime<3)for(let i=-1;i<=1;i++)heart(catX+i*11,447-(t-petTime)*9+S(t*4+i)*3)
+if(guide)for(let p of props){
+let [x,y,w,h]=p
+{let X=x+w*.36,V=y-h*.3+S(t*3)*2;oval(X,V,6,6,K);oval(X,V,4,4,Y);r(X,V-2,1,5,K);r(X-2,V,5,1,K)}
+}
+}
+const hints=document.createElement('button')
+hints.textContent='可互动家具';$('labels').before(hints)
+hints.onclick=()=>{guide=!guide;hints.textContent=guide?'收起提示':'可互动家具';hints.classList.toggle('mark',guide);draw()}
+
+let log=['信息采集助手整理了订单评审纪要','需求管理中心已关联 REQ-1024','群聊补充条件 · VIP 仍保留 30 分钟','点击中央会议室查看审核进度']
+function frame(n){if(!paused&&n-last>38){t+=Math.min(.1,(n-last)/1000);last=n;draw();$('event').textContent=t<until?notice:log[F(t/6)%4]}if(paused)last=n;requestAnimationFrame(frame)}
+function closePanel(){selected=-1;$('panel').hidden=true;people.forEach(p=>p.el.classList.remove('sel'));draw()}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function list(ps){for(let p of ps){let e=document.createElement('button');e.innerHTML=p.name+'<small>'+groups[p.grp]+' ›</small>';e.onclick=()=>openJob(p.i);$('list').append(e)}}
+
+
+function hit(e){let z=W.getBoundingClientRect(),x=(e.clientX-z.left)*960/z.width,y=(e.clientY-z.top)*614/z.height
+let guy=moving.findLast(m=>Math.abs(m.x-x)<12&&Math.abs(m.y-y-10)<14);if(guy)return guy.i
+let obj=props.findIndex(([X,Y,w,h])=>Math.abs(X-x)<w/2&&Math.abs(Y-y)<h/2);if(obj>=0)return 40+obj
+let job=people.slice(0,18).findIndex(p=>Math.abs(x-p.x)<30&&y>p.y-30&&y<p.y+33)
+if(job>=0)return people[job].staff?job:20+people[job].grp
+let a=zones.find(a=>x>a.x&&x<a.x+a.w&&y>a.y&&y<a.y+a.h)
+return a?20+a.id:-1}
+W.onmousemove=e=>{let id=hit(e);W.style.cursor=id>=0?'pointer':'default'}
+W.onclick=e=>{let i=hit(e);if(i>=40){props[i-40][5]();draw()}else if(i>=20)department(i-20);else if(i>=0)openJob(i);else closePanel()}
+$('labels').onclick=()=>{$('labels').textContent=$('room').classList.toggle('hide')?'显示名牌':'隐藏名牌'}
+$('stop').onclick=()=>{paused=!paused;$('stop').textContent=paused?'▶ 继续':'Ⅱ 暂停'}
+$('zoom').onclick=()=>{zoom=!zoom;$('room').style.width=zoom?'145%':'100%';$('room').style.minWidth=zoom?'1230px':'';$('zoom').textContent=zoom?'还原':'放大'}
+$('wide').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('shell').requestFullscreen()
+document.onfullscreenchange=()=>{$('wide').textContent=document.fullscreenElement?'退出全屏':'⛶ 全屏'}
+
+W.width=1920;W.height=1228;g.scale(2,2);g.imageSmoothingEnabled=false
+let original=desk
+desk=p=>{let {x,y,i}=p;g.save();g.translate(x,y);g.scale(.76,.76);g.translate(-x,-y);original(p);g.restore()}
+const person=avatar;avatar=(x,y,i,...args)=>{g.save();g.translate(x,y);let k=.95;g.scale(k,k);g.translate(-x,-y);person(x,y,i,...args);g.restore()}
+g=base.getContext('2d')
+function plant(x,y,k=1){pot(x,y,k)}
+function rack(x,y,w,h=13){bevel(x,y,w,4,'#be875b');for(let j=0;j<w-8;j+=5){let H=F(rand()*6)+h-5;b(x+4+j,y-H,4,H,pal[F(rand()*6)]);r(x+4+j,y-4,3,1,white)}}
+function print(x,y){bevel(x,y,26,25,'#afaeb5');b(x+4,y-6,18,7,'#f9f9de');bevel(x-2,y+3,30,11,'#e6e1d1');r(x+3,y+9,20,4,K);r(x+6,y+11,14,5,white);r(x+22,y+5,3,2,M)}
+function water(x,y){bevel(x,y,17,28,'#d5dbd8');bevel(x+2,y-13,13,14,'#619cc3');r(x+4,y-11,3,7,'#9eddee');b(x+3,y+5,11,11,'#48596b');r(x+5,y+7,2,4,'#ef8461');r(x+10,y+7,2,4,'#73b4ed')}
+function coat(x,y){oval(x,y,11,3,'#563b48');r(x-1,y-40,3,41,'#56313b');oval(x,y-41,3,3,'#965d39');for(let j of [-1,1]){line(x,y-29,x+j*12,y-36,K);b(x+j*9-4,y-31,9,22,j==1?'#4a5676':'#bc694e');r(x+j*9-2,y-29,2,16,'#fff2b531')}}
+function vine(x,y,n){r(x-6,y-4,13,6,'#9f714d');for(let i=0;i<n;i++){r(x,y+i*3,1,4,'#496843');oval(x+(i%2?2:-2),y+i*3,3,2,i%2?'#648b46':'#98b85d')}}
+function floorlamp(x,y){oval(x,y,7,2,K);r(x-1,y-29,2,30,'#563843');for(let i=0;i<11;i++)r(x-5-F(i/3),y-38+i,10+2*F(i/3),1,i===10?'#aa6a3a':'#ffdb97');light(x,y-28,25,'#ffda8266')}
+function trolley(x,y){for(let i of [0,14,28])bevel(x,y+i,28,3,'#9a694c');for(let i of [0,25]){r(x+i,y,2,32,K);b(x+i,y+31,3,3,K)}files(x+4,y-4);b(x+3,y+6,11,7,'#839a9e');b(x+16,y+6,9,7,'#d4ad77');r(x+3,y+21,22,7,'#e6d6be')}
+function pictureFrame(x,y){b(x,y,23,22,white);r(x+1,y+1,21,4,'#b85f4b');for(let j=0;j<15;j++)r(x+3+j%5*4,y+8+F(j/5)*4,2,2,j%5?'#66667b':'#e17361')}
+function mini(x,y,fn,k=.76){g.save();g.translate(x,y);g.scale(k,k);fn(0,0);g.restore()}
+// skyline ledge and wall fittings
+for(let x of [35,222,365,601,782])plant(x,85,.55)
+for(let x of [113,274,552,695,804])vine(x,87,4)
+monitor(106,93,78,25,2);monitor(189,93,24,25,0)
+pictureFrame(344,94);rack(372,113,44)
+monitor(535,92,76,27,2)
+art(761,92,94,26,'#84b6ce');pictureFrame(868,94)
+rack(84,145,38);mini(185,144,files,.78);mini(17,183,water);mini(270,178,print)
+mini(300,179,trolley,.61);mini(450,151,plant,.57)
+mini(491,148,plant,.61);mini(646,185,water,.62)
+rack(799,148,32);plant(887,147,.5)
+monitor(71,241,89,26,0);plant(51,303,.62);plant(181,309,.62);mini(210,393,water,.6)
+g.save();g.translate(-17,190);rack(821,265,48);floorlamp(782,315);files(895,301);mini(925,361,trolley,.82);vine(755,238,6);vine(943,238,6);g.restore()
+art(77,431,42,27,'#8ebdc5');pictureFrame(132,433);rack(160,452,21)
+mini(14,534,print,.74);mini(224,544,trolley);plant(199,509,.65)
+rack(802,263,38);art(849,241,45,27,'#c6a0ad')
+plant(724,569,.76);mini(937,565,trolley,.65);floorlamp(892,508)
+coat(303,476);floorlamp(422,531);mini(280,532,plant,.78)
+bevel(557,499,30,48,'#cbcebb');b(559,502,26,41,'#313f4e')
+for(let j=0;j<3;j++){r(560,514+j*13,24,2,'#a2c8c9');for(let i=0;i<4;i++)r(562+i*6,506+j*13,4,7,pal[i+j%3])}
+plant(573,498,.55)
+for(let x of [575,630]){oval(x,606,9,3,'#634544');r(x-1,594,3,12,K);oval(x,595,10,6,K);oval(x,594,9,5,'#ad6949')}
+for(let x of [265,670]){bevel(x,371,29,7,'#985737');bevel(x-1,359,32,13,'#cc9463');for(let i of [0,1,2])r(x+1,361+i*4,28,1,'#875752');for(let j of [2,24])r(x+j,375,3,7,K)}
+for(let x of [263,675])floorlamp(x,277)
+for(let x of [384,558])plant(x,455,.76)
+for(let v of [0,1]){let x=v?500:435;bevel(x,339,20,12,'#656886');r(x+1,340,18,9,'#3c4359');r(x-2,351,24,3,'#afb4b9')}
+g=W.getContext('2d')
+people.slice(0,18).forEach(p=>{p.el.style.top=(p.y+35)/6.14+'%'})
+let coords=[[160,133],[400,133],[585,133],[821,133],[859,298],[146,472],[843,487],[131,289],[485,367]]
+document.querySelectorAll('.zone').forEach((e,i)=>{e.style.left=coords[i][0]/9.6+'%';e.style.top=coords[i][1]/6.14+'%'})
+﻿const duties=['收集飞书纪要和聊天记录，支持手动写入，自动转交需求分析中心。','根据分析结果管理需求池、分类和优先级，全程跟踪变更。','提炼需求，分析影响，提交人工审核。','共同维护飞书 PRD、业务规则和需求用例。','制作 HTML 原型，维护页面交互与设计规范。','编写测试用例，核对实现与需求的一致性，组织验收。','保存最新版本、历史版本、知识和决策，各部门可直接查阅。','交付需求，跟踪研发反馈、GitLab Issue 和开发进度。']
+const steps=['采集','需求分析','产品设计','原型设计','研发协作','测试验收','上线核实'],owners=[0,2,3,4,7,5,7]
+const results=['会议纪要与群聊已关联','现行规则为全部用户 30 分钟。建议普通用户缩短至 15 分钟，VIP 保留 30 分钟。涉及自动取消任务与页面倒计时。','PRD §3.2 · 从下单时开始计时，支付成功停止倒计时，到期未支付则取消订单并释放库存。需求用例覆盖普通用户和 VIP。','订单详情页按身份显示剩余时间。到期后禁用支付，提示订单已取消。','交付包包含确认版 PRD 和需求用例。模拟 GitLab #301 和 #302 已关闭，等待测试验收。','模拟验收记录 · 普通用户 15 分钟、VIP 30 分钟，到期禁用支付，库存释放。关联 Jira 缺陷已关闭。','缺少正式发布证据。只有收到开发人员的发布反馈才能确认上线。']
+let stage=1,skip=false,choice='调整当前研发版本',historyLog=['采集完成 · 自动送交需求分析中心'],returned=false
+function sync(){
+let pending=stage<6&&!returned
+$('review').textContent=pending?'◆ 待审核 1':returned?'↻ 已退回':'待核实上线'
+$('count').textContent='◆ 待审核 '+Number(pending)
+$('flow').innerHTML='<strong>REQ-1024</strong>'+steps.map((s,i)=>'<button class="'+(stage===i?'now':stage>i?'done':'')+'" onclick="department('+owners[i]+')">'+(skip&&i===3?'跳过 · ':stage>i?'✓ ':stage===i?'◆ ':'')+s+'</button>').join(' › ')
+document.querySelectorAll('.zone').forEach((e,i)=>e.classList.toggle('now',i===owners[stage]))
+people.slice(0,18).forEach(p=>p.el.classList.toggle('warn',p.grp===owners[stage]))
+}
+function showPanel(html){closePanel();$('panel').hidden=false;$('content').innerHTML=html;$('panel').scrollTop=0}
+function summary(){return '<div class="block">INV-04 · 库存明细导出范围</div>'}
+function department(id){
+if(id===6)return openVault()
+if(id===1)return openLedger();if(id===8)return reviewTask()
+let team=people.filter(p=>p.staff&&p.grp===id)
+showPanel('<h2>'+groups[id]+'</h2><p>'+duties[id]+'</p><h3>AI 同事　'+team.length+'</h3><div id="list"></div>'+summary()+'<button onclick="traceTask()">查看需求轨迹</button><button class="mark" onclick="reviewTask()">进入评审会议室</button>')
+list(team)}
+function openJob(i){
+if(i===13||i===14)return openVault(i===13?2:3)
+if(i===18)return reviewTask()
+let p=people[i];showPanel('<h2>'+p.name+'</h2><em>'+groups[p.grp]+'</em><h3>负责事项</h3><div class="block">'+tasks[i]+'</div>'+summary()+'<button onclick="department('+p.grp+')">返回部门</button><button onclick="traceTask()">追踪需求</button>')
+selected=i;p.el.classList.add('sel');draw()}
+function traceTask(){
+showPanel('<h2>需求追踪</h2>'+summary()+'<h3>流转记录</h3>'+historyLog.map(x=>'<div class="block">'+x+'</div>').join('')+'<button class="mark" onclick="reviewTask()">进入评审会议室</button><button onclick="resetTask()">重置演示</button>')}
+function reviewTask(){
+showPanel('<h2>评审会议室</h2><p>本地模拟 · 不会修改飞书或发送交付通知</p>'+summary()+(stage===1?'<h3>变更归属</h3><select id="pick"><option>调整当前研发版本</option><option>纳入下一版本</option><option>暂缓变更</option></select><label><input type="checkbox" id="proto" checked> 涉及页面交互，安排原型审核</label><p>若倒计时由系统动态配置且页面无需变动，可取消勾选。</p>':'')+(stage===4&&!skip?'<p>附带已审核的 HTML 原型。</p>':'')+(stage<6?returned?'<button class="mark" onclick="resubmit()">模拟修订并重新提审</button>':'<button class="mark" onclick="approve()">确认并流转</button><button onclick="rejectTask()">退回修改</button>':'<p>Issue 关闭和测试通过不能代替发布记录。</p>')+'<button onclick="traceTask()">查看轨迹</button>')}
+function approve(){
+if(stage===1){choice=$('pick').value;if(choice==='暂缓变更'){historyLog.push('暂缓变更 · 保持原版本，等待重新提审');returned=true;sync();return traceTask()}
+skip=!$('proto').checked;historyLog.push(choice+(skip?' · 已确认跳过原型':' · 包含原型'))}
+historyLog.push(steps[stage]+'审核通过');stage++;if(skip&&stage===3)stage++;sync();traceTask()}
+function rejectTask(){historyLog.push(steps[stage]+' · 退回修改');returned=true;sync();traceTask()}
+function resubmit(){historyLog.push(steps[stage]+' · 重新提审');returned=false;sync();reviewTask()}
+function resetTask(){stage=1;returned=skip=false;historyLog.length=1;sync();closePanel()}
+$('review').onclick=reviewTask;$('track').onclick=traceTask;$('x').onclick=closePanel
+$('roster').onclick=()=>{showPanel('<h2>AI 员工 · 18</h2><div id="list"></div>');list(people.slice(0,18))}
+sync()
+
+document.onkeydown=e=>{if(e.key==='Escape')closePanel()};draw();requestAnimationFrame(frame)
+</script><!--vault--><style>
+#vault{width:min(1170px,96vw);height:min(810px,93dvh);max-width:none;max-height:none;padding:0;background:#171c26;border:1px solid #5b6c70;border-radius:16px;color:#eef3f6;box-shadow:0 22px 90px #0009;--mint:#98e2c1;--bd:#343c49;--soft:#abb8c8}
+#vault::backdrop{background:#080b15b8;backdrop-filter:blur(4px)}
+#vault[open]{display:flex;flex-direction:column}
+#vault .vh,#vault .vr,#vault .vt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#vault .vh{padding:17px 24px;background:linear-gradient(112deg,#293d39,#202633 65%);border-bottom:1px solid #475255}
+#vault .vh strong{font-size:19px}
+#vault .vh canvas{width:38px}
+#vault .vt{gap:22px;padding:0 24px;border-bottom:1px solid var(--bd)}
+#vault .vt button{background:none;color:var(--soft);padding:14px 1px;border:0;border-radius:0;border-bottom:3px solid transparent}
+#vault .vt button.active{color:var(--mint);border-color:var(--mint)}
+#vault a,#vault button{font-size:13px;white-space:nowrap}
+#vault a{color:var(--mint);background:#263c38;border-color:#43625a}
+#vault .mut,#vault small{color:var(--soft)}
+#vault input{font:inherit;color:white;padding:9px 12px;border:1px solid #44505f;background:#131822;border-radius:7px;width:100%}
+#vault #vb{flex:1;overflow:auto;min-height:0;display:grid;grid-template-columns:30% 1fr;scrollbar-color:#455261 #181d27}
+#vl,#vd{padding:22px;overflow:auto;min-width:0}
+#vl{border-right:1px solid var(--bd);background:#1d2430}
+#vd{padding:24px 30px}
+#vault .item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;margin:6px 0;padding:11px 13px;white-space:normal;overflow-wrap:anywhere}
+#vault .item:hover{background:#252f40}
+#vault .item.active{background:#293e3d;border-color:#52796b}
+#vault .code{display:block;font:13px/1.6 Consolas,monospace;color:var(--mint)}
+#vault .item b{font-size:15px;display:block;margin:3px 0}
+#vault .item.active b:after{content:'›';float:right;color:var(--mint)}
+#vault h2{margin:3px 0 6px;font-size:22px}
+#vault h3{color:var(--mint);font-size:14px;margin:18px 0 7px}
+#vault .box{background:#202733;border:1px solid var(--bd);padding:13px 16px;border-radius:9px;margin:12px 0;line-height:1.8}
+#vault .warn{color:#f2cb91;background:#312b28;border-color:#574739}
+#vault .steps{list-style:none;padding:0;counter-reset:vs}
+#vault li{display:flex;gap:12px;padding:5px 0}
+#vault li:before{counter-increment:vs;content:counter(vs);color:var(--mint);background:#2b403f;border-radius:5px;flex:none;width:23px;text-align:center;font:13px/23px monospace;height:23px}
+#vault table{width:100%;text-align:left;border-collapse:collapse;font-size:13px;white-space:nowrap}
+#vault td,#vault th{padding:10px 8px;border-bottom:1px solid var(--bd)}
+#vault th{color:var(--mint);background:#232d37}
+#vault details{border-top:1px solid var(--bd);padding:13px 0;margin-top:16px;color:var(--soft);font-size:13px}
+#vault summary{cursor:pointer}
+#vault .vf{padding:10px 24px;border-top:1px solid var(--bd);font-size:12px;color:var(--soft)}
+#vault .vf button{font-size:12px;padding:2px 9px}
+@media(max-width:800px){#vault #vb{display:block}#vault .vh,#vault .vt,#vault .vf{padding:10px;gap:7px}#vault .vt button{padding:3px}#vault .vh small,#vault .vf span{display:none}#vault .vh strong{font-size:16px}#vault .vh canvas{width:28px}#vault a{padding:5px}#vl,#vd{padding:14px;overflow:visible}#vitems{display:flex;overflow:auto;gap:6px}#vault .item{min-width:182px}#vault .item small{display:none}#vault .vf{justify-content:center}}
+</style>
+<dialog id="vault" aria-label="产品档案馆">
+<div class="vh"><canvas id="bookicon" width="37" height="49"></canvas><div><strong>产品档案馆</strong><small>　 /　中控系统　 /　库存看板</small></div><button class="right" onclick="$('vault').close()">返回办公室　×</button></div>
+<div class="vt" id="vt"></div>
+<div id="vb"><div id="vl"><input id="vq" type="search" placeholder="搜索用例、规则或字段" aria-label="搜索档案"><div id="vitems"></div><div id="vextra"></div></div><div id="vd"></div></div>
+<div class="vf vr"><span>脱敏样例 · 飞书修订号 18 · 本地快照</span><div class="right"></div><button onclick="openVault(2)">版本归档</button><button onclick="openVault(3)">知识管理</button></div>
+</dialog>
+<script>
+(()=>{
+const d=window.invData={"source": "", "revision": 18, "prototype": "https://lshqwertyuiop.github.io/central-control-system/?embed=dashboard", "module": "库存看板", "cases": [{"source": "", "fields": {"用例名称": "查看库存统计", "用例 ID": "UC-INV-001", "角色": "库存管理人员", "用例说明": "查看各类货位数量及总体使用率。", "前置条件": "库存和货位状态数据已加载。", "基本事件流": "1. 进入库存看板2. 触发数据请求3. 系统统计总货位、有货、空货位、锁定、异常和禁用数量4. 更新上方看板数据", "其它事件流": "可点击立即刷新立库重新请求，前端更新最新情况", "异常事件流": "总货位为零或数据加载失败时不计算有效使用率。", "后置条件": "管理人员掌握库存与货位总体状态。"}}, {"source": "", "fields": {"用例名称": "组合查询库存", "用例 ID": "UC-INV-002", "角色": "库存管理人员", "用例说明": "按区域、规格、材质、船号和分段号组合筛选库存。", "前置条件": "库存明细已加载。", "基本事件流": "1. 选择一个或多个查询条件2. 点击【查询】3. 系统筛选库存明细4. 仅展示指定区域，并高亮包含匹配库存的货位5. 清除原货位选择状态", "其它事件流": "部分条件为空时按其余条件查询；点击【重置】恢复全部库存。", "异常事件流": "无匹配记录时库存明细为空，货位图无匹配高亮。", "后置条件": "货位图和库存表使用同一筛选结果。"}}, {"source": "", "fields": {"用例名称": "查看货位库存明细", "用例 ID": "UC-INV-004", "角色": "库存管理人员", "用例说明": "点击货位联动查看该库位的型材库存记录。", "前置条件": "货位图和库存明细已加载。", "基本事件流": "1. 点击目标货位2. 系统标记选中货位3. 库存明细仅显示该库位记录4. 查看型材编码、船号、分段、程序、规格、材质、长度和炉批号", "其它事件流": "再次点击同一货位或关闭选中标签，恢复当前筛选范围内全部记录。", "异常事件流": "空货位没有库存明细时列表为空。", "后置条件": "页面建立货位与库存明细联动。"}}, {"source": "", "fields": {"用例名称": "修改库位库存绑定", "用例 ID": "UC-INV-005", "角色": "库存管理人员", "用例说明": "修改有货或空货位的型材绑定及相关属性。", "前置条件": "目标记录存在；库位状态为有货或空货位。", "基本事件流": "1. 在库存明细中点击【修改】2. 系统打开修改窗口并带出当前数据3. 修改库位、型材、船号、分段、材质、规格、长度等信息4. 填写修改原因5. 点击【保存】6. 后端向立库发送修改请求7. 系统根据结果提示修改结果", "其它事件流": "点击取消放弃修改。", "异常事件流": "锁定、异常或禁用货位的修改按钮禁用；缺少修改原因时应拒绝保存。", "后置条件": "库位与型材绑定信息更新并具备追溯依据。修改日志存入库存维护"}}], "schemas": {"warehouse_bin": {"block": "", "rows": [["字段名", "类型", "长度", "是否为空", "约束", "说明"], ["bin_id", "bigint", "-", "NOT NULL", "主键", "货位唯一 ID"], ["bin_no", "varchar", "30", "NOT NULL", "唯一", "库位编码"], ["area_code", "varchar", "20", "NOT NULL", "索引", "分区编码"], ["level_no", "int", "-", "NOT NULL", "-", "层号"], ["column_no", "int", "-", "NOT NULL", "-", "列号"], ["bin_status", "varchar", "20", "NOT NULL", "-", "空货位、有货、锁定、异常、禁用"], ["update_time", "datetime", "-", "NOT NULL", "-", "状态更新时间"]]}, "inventory_profile": {"block": "", "rows": [["字段名", "类型", "长度", "是否为空", "约束", "说明"], ["inventory_id", "bigint", "-", "NOT NULL", "主键", "库存记录 ID"], ["profile_id", "varchar", "80", "NOT NULL", "唯一", "型材唯一编码"], ["bin_id", "bigint", "-", "NOT NULL", "外键", "关联货位"], ["ship_no", "varchar", "30", "NULL", "索引", "船号"], ["block_no", "varchar", "30", "NULL", "索引", "分段号"], ["program_no", "varchar", "50", "NULL", "-", "程序号"], ["profile_type", "varchar", "80", "NULL", "-", "型材规格"], ["material", "varchar", "30", "NULL", "-", "材质"], ["length_mm", "decimal", "12,2", "NULL", "-", "长度"], ["weight_kg", "decimal", "12,2", "NULL", "-", "重量"], ["heat_number", "varchar", "50", "NULL", "-", "炉批号"]]}, "inventory_binding_log": {"block": "", "rows": [["字段名", "类型", "长度", "是否为空", "约束", "说明"], ["log_id", "bigint", "-", "NOT NULL", "主键", "变更记录 ID"], ["bin_id", "bigint", "-", "NOT NULL", "外键", "关联货位"], ["profile_id", "varchar", "80", "NULL", "-", "关联型材"], ["before_data", "text", "-", "NULL", "-", "修改前数据"], ["after_data", "text", "-", "NOT NULL", "-", "修改后数据"], ["change_reason", "varchar", "500", "NOT NULL", "-", "修改原因"], ["operator", "varchar", "50", "NOT NULL", "-", "操作人"], ["operation_time", "datetime", "-", "NOT NULL", "索引", "操作时间"]]}}, "outline_only": ["入库任务", "加工任务", "加工任务-队列视图", "计划列表", "排产列表", "排产列表-排产操作", "新增需求"], "history": [["版本号", "作者", "修订内容", "日期"], ["1.0.0", "PM", "创建", "2026/03/18"], ["2.0.0", "PM", "大版本更新迭代", ""]]},v=$('vault'),tables=Object.entries(d.schemas),labels=['货位信息','库存型材','库存绑定变更记录'],rel=[[0,1,2,3],[1,2,3],[3]]
+let tab=0,idx=0
+const link=(u,l)=>!u||u==='#'?'':'<a target="_blank" rel="noopener" href="'+u+'">'+l+' ↗</a>'
+const ref=''
+const notes=[
+['空货位如何绑定型材？','004 要求无库存时明细为空，005 又要求从明细行进入修改。建议在选中货位旁增设绑定入口，库存仍显示 0 条。',[2,3]],
+['使用率如何计算？','原型将有货、锁定和异常计入分子，以全库货位作分母。原文没有规定口径，需确认禁用货位是否参与计算。',[0]],
+['筛选影响顶部统计吗？','原型保持全库统计，只联动货位图和明细。建议在统计区标明范围。',[0,1]],
+['导出范围如何定义？','原型展示导出和批量导出。样例没有明确本期范围，也不能由此推断缺号 003 的内容。',[1,2]],
+['哪些属性可以修改？','原型里的目标库位、版图号、计划日期在三张表中没有直接对应的字段，需要核实关联来源与编辑权限。',[3]]]
+const records=[d.cases,tables,d.history.slice(1).reverse(),notes]
+const jump=(t,i,n)=>'<button onclick="openVault('+t+','+i+')">'+n+' ›</button>'
+const cases=ids=>ids.map(i=>jump(0,i,d.cases[i].fields['用例名称'])).join(' ')
+const table=rows=>'<div style="overflow:auto"><table>'+rows.map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table></div>'
+function render(){
+let ids=records[tab].map((_,i)=>i).filter(i=>(JSON.stringify(records[tab][i])+(tab===1?labels[i]:'')).toLowerCase().includes($('vq').value.trim().toLowerCase()))
+if(!ids.includes(idx))idx=ids[0]
+$('vitems').innerHTML=ids.map(i=>{
+let r=records[tab][i],f=r.fields
+let [code,title,desc]=tab===0?[f['用例 ID'],f['用例名称'],f['用例说明']]:tab===1?[r[0],labels[i],r[1].rows.length-1+' 个字段']:tab===2?['V'+r[0],r[2],r[3]||'日期未填']:['待评审 0'+(i+1),r[0],'']
+return '<button class="item '+(i===idx?'active':'')+'" data-idx="'+i+'"><span class="code">'+code+'</span><b>'+title+'</b><small>'+desc+'</small></button>'
+}).join('')||'<p>没有匹配记录</p>'
+$('vextra').innerHTML='<details><summary>仅目录 · 其他章节（'+d.outline_only.length+'）</summary><p>'+d.outline_only.join('<br>')+'</p>样例未提供这些章节的正文。</details>'
+let r=records[tab][idx],html=''
+if(!r)html='<h2>未找到相关档案</h2><p>请在当前分类更换关键词。</p><button onclick="openVault('+tab+')">清除搜索</button>'
+else if(tab===0){
+let f=r.fields
+html='<div class="vr"><span class="code">'+f['用例 ID']+'</span><small>'+f['角色']+'</small><div class="right"></div>'+link(r.source,'原文定位')+'</div><h2>'+f['用例名称']+'</h2><div class="mut">'+f['用例说明']+'</div><div class="box">前置条件　'+f['前置条件']+'</div><h3>基本事件流</h3><ol class="steps">'+f['基本事件流'].split(/\d+\.\s*/).filter(Boolean).map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="box warn">异常事件流　'+f['异常事件流']+'</div><p>其它事件流　'+f['其它事件流']+'</p><p>后置条件　'+f['后置条件']+'</p><h3>关联数据表 · 分析建议</h3>'+rel.map((arr,i)=>arr.includes(idx)?jump(1,i,labels[i]):'').join(' ')+'<h3>待评审问题</h3>'+notes.map((n,i)=>n[2].includes(idx)?jump(3,i,n[0]):'').join(' ')
+}else if(tab===1){
+html='<div class="vr"><span class="code">'+r[0]+'</span><div class="right"></div>'+link(d.source+'#'+r[1].block,'原表定位')+'</div><h2>'+labels[idx]+'表</h2>'+table(r[1].rows)+'<h3>关联用例 · 分析建议</h3>'+cases(rel[idx])
+}else if(tab===2){
+html='<span class="code">项目变更记录</span><h2>V'+r[0]+'　'+r[2]+'</h2><p>作者　'+r[1]+'　 /　 日期　'+(r[3]||'原文未填')+'</p><div class="box warn">仅有变更记录，未提供该版本的完整快照或上线证明。</div><h3>全部记录</h3>'+table(d.history)+'<p class="mut">飞书修订号 18 是本次提取时的文档修订号，业务版本、研发交付版本和线上版本需分别核实。</p>'
+}else{
+html='<span class="code">原型对照　/　待评审</span><h2>'+r[0]+'</h2><div class="box">'+r[1]+'</div><h3>关联用例</h3>'+cases(r[2])+'<div class="box warn">以上为拆解稿中的分析建议，尚未形成正式决策。</div>'+link(ref,'打开飞书评审稿')+'<h3>决策记录</h3><p class="mut">本次快照未提供已确认的决策记录。</p>'
+}
+$('vd').innerHTML=html;$('vd').scrollTop=0
+}
+window.openVault=(t=0,i=0)=>{
+if(!v.open){closePanel();v.showModal();$('bookicon').getContext('2d').drawImage(base,720,429,37,49,0,0,37,49)}
+tab=t;idx=i;$('vq').value=''
+$('vt').innerHTML=['需求用例  4','数据字典  26','版本记录  2','待评审  5'].map((s,k)=>'<button class="'+(k===t?'active':'')+'" onclick="openVault('+k+')">'+s+'</button>').join('')+'<div class="right"></div>'+link(d.source,'飞书 PRD')+link(d.prototype,'HTML 原型')
+$('vb').scrollTop=0;$('vl').scrollTop=0;render();$('vitems').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+$('vq').oninput=render
+$('vitems').onclick=e=>{let b=e.target.closest('button');if(b){idx=+b.dataset.idx;render();$('vitems').querySelector('.active').scrollIntoView({inline:'nearest',block:'nearest'})}}
+if(location.hash==='#archive')openVault()
+})()
+</script>
+<!--chat--><style>
+#chatWin{position:fixed;z-index:15;width:min(394px,calc(100vw - 20px));height:min(534px,calc(100dvh - 80px));border:1px solid #65647b;border-radius:14px;background:#191b2a;box-shadow:0 18px 55px #0a0c1766,0 3px 10px #0004;overflow:hidden;color:#f5f3fc}
+#chatWin:not([hidden]){display:flex;flex-direction:column}
+#chatWin *{min-width:0}
+#chHead,#chContext,#chActions,#chDock,#chPrompt{display:flex;align-items:center;gap:8px}
+#chHead{padding:14px 15px;background:linear-gradient(110deg,#343447,#242639);cursor:grab;touch-action:none;user-select:none;border-bottom:1px solid #3b3e54}
+#chHead strong{font-size:16px}#chHead small{display:block;color:#c1bfd1;font-size:11px}
+#chHead canvas,#chDock canvas{width:42px;background:#51463c;border:1px solid #917454;border-radius:9px;flex:none}
+#chHead button{padding:1px 7px;font-size:18px;background:none;border:0;color:#c4c4d8}#chHead button:hover{background:#44445a}
+#chContext{margin:12px 15px 0;padding:8px 11px;border:1px solid #45445a;background:#27293e;color:#e1dff1;font-size:12px;text-align:left}
+#chContext span{color:#ffda92;font-weight:600}#chContext:hover{border-color:#ffda92}
+#chLog{flex:1;overflow:auto;padding:6px 15px 14px;scrollbar-width:thin;scrollbar-color:#434762 transparent}
+#chLog p{margin:10px 0 0;padding:10px 13px;width:fit-content;max-width:94%;border-radius:3px 12px 12px;background:#2a2d42;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#chLog p.mine{background:#f4cf90;color:#302638;border-radius:12px 3px 12px 12px;margin-left:auto}
+#chLog .typing{color:#b6b4c9}
+#chPrompt{padding:6px 14px;flex-wrap:wrap}
+#chPrompt button{border-radius:15px;padding:4px 9px;color:#bde5d5;font-size:12px;background:#222f36;border-color:#3c5655}
+#chPrompt button:hover{background:#344950}
+#chBox{margin:5px 14px 13px;padding:9px 10px;background:#111421;border:1px solid #43465b;border-radius:10px}
+#chBox:focus-within{border-color:#c7ac7b}
+#chInput{display:block;resize:none;background:none;width:100%;color:#f6f2ed;font:14px/1.6 inherit;font-family:inherit;font-size:14px;outline:0;border:0;height:52px}
+#chActions button{padding:4px 11px;background:#ffd48a;color:#302841;font-weight:bold;font-size:13px}
+#chActions button:disabled{opacity:.45;cursor:default}
+#chActions small{font-size:11px}
+#chDock{position:fixed;z-index:14;bottom:10px;left:50%;transform:translateX(-50%);max-width:96vw;overflow:auto;scrollbar-width:thin}
+#chDock:not(:empty){background:#171927ee;border:1px solid #555671;border-radius:12px;padding:5px;box-shadow:0 5px 20px #0006}
+#chDock button{display:flex;align-items:center;gap:6px;padding:4px 9px;font-size:12px;white-space:nowrap}
+#chDock canvas{width:25px;border-radius:5px}
+#chDock button.unread:after{content:'';width:6px;height:6px;background:#ffd48a;border-radius:50%}
+@media(max-width:560px){#chatWin{height:min(510px,calc(100dvh - 76px))}#chHead{padding:9px}#chInput{height:36px}}
+</style>
+<div id="chDock" aria-label="最小化的工位对话"></div>
+<section id="chatWin" hidden aria-label="工位 AI 对话">
+<div id="chHead"><canvas width="34" height="34" id="chPic"></canvas><div><strong id="chTitle"></strong><small id="chTeam"></small></div><button id="chMin" class="right" title="最小化" aria-label="最小化">−</button><button id="chClose" title="关闭并保留会话" aria-label="关闭对话">×</button></div>
+<button id="chContext"><span>关联档案</span>中控系统 · 库存看板<b class="right">查看 ›</b></button>
+<div role="log" aria-live="polite" id="chLog"></div>
+<div id="chPrompt"></div>
+<div id="chBox"><textarea id="chInput" aria-label="输入消息" maxlength="3000"></textarea><div id="chActions"><small id="chTip">前端模拟 · 记录仅保存在本机</small><button id="chSend" class="right">发送 ↑</button></div></div>
+</section>
+<style>
+:root{--rail:clamp(300px,23vw,350px)}
+body{background:#12131a}
+body.withRail{padding-left:var(--rail)}
+body.withRail main{min-width:0;padding:0 18px}
+#agents,#chatWin{position:fixed;inset:0 auto 0 0!important;width:var(--rail);height:100dvh;border:0;border-radius:0;background:#1c1d24;border-right:1px solid #34353e;box-shadow:none;z-index:14;animation:slidein .18s ease-out}
+@keyframes slidein{from{transform:translateX(-24px);opacity:.4}}
+#agents{display:flex;flex-direction:column;padding:0 16px;color:#f4f4f6}
+#agents[hidden],#chDock{display:none}
+#agents button{background:none;border:0;text-align:left;padding:0}
+#agents button:hover{background:#33343e}
+#agents .bar{display:flex;align-items:center;height:66px;gap:10px;flex:none}
+#agents .bar b{font-size:17px}
+#agents .bar span{font-size:12px;color:#9d9fab}
+#agents .icon{font:21px/33px Arial;width:33px;text-align:center;color:#d3d4df;border-radius:10px;background:#2c2d34;flex:none}
+#agents .search{display:flex;gap:9px;align-items:center}
+#findAI{width:100%;min-width:0;background:#2d2e36;border:1px solid #373841;color:white;font:13px inherit;border-radius:10px;padding:9px 11px}
+#findAI::placeholder{color:#acaebc}
+#agents .scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#474953 transparent;flex:1}
+#agents .cap{color:#a7a9b6;font-size:12px;display:flex;justify-content:space-between;align-items:center;margin:18px 5px 8px}
+#agents .cap button{color:#dfc491;font-size:12px}
+#teamGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 2px}
+#teamGrid button{display:flex;align-items:center;flex-direction:column;gap:3px;font-size:12px;border-radius:10px;padding:6px 0}
+#teamGrid canvas{width:50px}
+#teamGrid small{font-size:10px;background:#30323c;padding:1px 8px;border-radius:8px;color:#c2c5d0;position:relative}
+#teamGrid small:after{content:'';position:absolute;top:100%;left:44%;border:4px solid transparent;border-top-color:#30323c}
+#teamGrid button:first-child small{color:#f8d08c;background:#40362d}
+#agents .recent{border-top:1px solid #353640;margin-top:14px;padding-top:4px}
+#agents .talk{width:100%;display:flex;gap:10px;align-items:center;padding:10px 6px;border-radius:10px}
+.talk canvas{width:39px;flex:none;border-radius:50%}
+.talk div{flex:1;min-width:0}
+.talk time{float:right;color:#999ba9;font-size:11px}
+.talk b{font-weight:500;font-size:13px}
+.talk p{margin:2px 0 0;color:#aaacb8;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.talk.unread b:before{content:'● ';color:#97daca}
+#agents .base{font-size:11px;padding:11px 4px;color:#999eac;border-top:1px solid #353640}
+#chHead{cursor:default;padding:13px 10px}
+#chHead button{font-size:16px}
+#chHead canvas{width:35px}
+#chActions small{font-size:10px}
+#chBox{margin:5px 10px 13px}
+#chContext{font-size:11px;gap:5px}
+#chPrompt{gap:4px;padding:7px 10px}
+#chPrompt button{font-size:11px}
+@media(min-width:1101px){body.withRail #room{min-width:0}body.withRail #room .tag{font-size:clamp(9px,.8vw,12px);padding:1px 3px}body.withRail #room .zone{font-size:clamp(11px,1vw,14px);padding:2px 6px}body.withRail main{display:flex;flex-direction:column;justify-content:center;min-height:100dvh}}
+@media(max-width:1100px){body.withRail{padding:0}#agents,#chatWin{box-shadow:10px 0 50px #0007;max-width:100vw}body.withRail main{padding:0 5px}}
+</style>
+<aside id="agents" hidden>
+<div class="bar"><b>工作台</b><span>首页</span><small id="dbHome" class="right">浏览器保存 · 模拟 AI</small><button onclick="cowStore.download()">导出备份</button><button id="createHome">＋ 新建需求</button><button id="fold">办公室</button></div>
+<div class="search"><input type="search" id="findAI" aria-label="搜索需求" placeholder="搜索需求、编号或聊天内容"><select id="stageHome" aria-label="按阶段筛选"><option value="">全部阶段</option></select><button hidden id="newAI"></button></div>
+<div class="scroll" id="agentScroll">
+<div class="cap"><b>AI 同事 · 8</b><span hidden id="shortTitle">常用同事</span><button id="seeAll">全部 8 位 ›</button></div>
+<button id="teaStart"></button><button id="currentHome"></button><div id="teamGrid"></div>
+<div class="recent"><div class="cap" id="recentTitle"></div><div id="talkList"></div></div>
+</div><div class="base">●　前端演示　·　对话仅保存在本机</div>
+</aside>
+
+<script>
+(()=>{
+const profiles=[
+['提取会议结论','建议把空货位绑定入口列入下次评审。目前只有 PRD 和原型，尚未导入真实会议纪要。'],
+['汇总讨论线索','可围绕空货位、使用率和导出范围收集讨论。还没有接入飞书聊天，无法引用真实消息。'],
+['梳理需求分类','库存看板共有 4 条用例。建议分成统计与查询（001、002）、明细查看（004）和库存维护（005）。'],
+['检查变更范围','修改空货位入口会同时影响 UC-INV-004 和 005。建议关联原型弹窗和验收用例，先保留当前正式版本。'],
+['找出需求冲突','004 要求空货位的库存列表为空，005 却要从明细行点击修改。建议在选中货位后单独提供「绑定型材」入口。'],
+['检查影响范围','先核对货位选中状态、明细计数和绑定弹窗，再检查库存绑定日志。若保留占位行，还要明确筛选与导出的计数口径。'],
+['起草修改段落','建议稿 · UC-INV-005\n选中空货位时，库存明细显示 0 条。具备权限的用户可点击「绑定型材」，系统预填库位号。保存前须填写修改原因。'],
+['核对使用率','原型使用（有货＋锁定＋异常）÷ 总货位，样例结果为 69.5%。PRD 尚未明确锁定、异常和禁用如何计入。'],
+['补充异常流程','建议为 005 补充：提交前货位状态变为锁定时，停止提交，提示刷新，并保留已填写的内容。'],
+['建议页面调整','在货位看板的选中标签旁增加「绑定型材」。仅选中空货位时显示，复用修改弹窗，明细保持 0 条。'],
+['检查交互细节','建议区分「未筛选」「没有匹配」和「选中空货位」三种状态。取消选中时恢复原筛选范围。'],
+['生成测试用例','① 选中空货位，检查入口和明细条数。\n② 修改原因只输入空格，应拒绝提交。\n③ 立库返回失败，不应显示保存成功。'],
+['列出验收风险','原型的保存流程只提示成功，未验证后端结果。验收时要核对真实响应、库存刷新和绑定日志。目前没有 Jira 验收依据。'],
+['查看版本记录','飞书记录有 1.0.0 和 2.0.0，后者缺少日期。文档修订号 18 只用于定位快照，不能据此确定线上版本。'],
+['梳理数据关系','货位表通过 bin_id 关联库存型材表。修改绑定后，inventory_binding_log 记录修改前后数据、原因、操作人和时间。'],
+['检查交付材料','可准备 4 条需求用例、3 张数据表及 HTML 原型。交付前还需要确认空货位操作与使用率口径，并固定交付版本。'],
+['整理研发问题','建议向研发确认：空货位是否支持首次绑定？立库拒绝请求时返回什么原因？锁定状态如何做二次校验？'],
+['查询上线依据','本地档案没有 GitLab、测试或发布记录，当前上线状态待核实。即使 Issue 关闭，也仍需发布依据。']
+]
+const win=$('chatWin'),box=$('chInput'),dock=$('chDock'),log=$('chLog'),head=$('chHead')
+for(let e of [win,dock])$('shell').append(e)
+let active=-1,drag=null,collapsed=[],threads=[],key='coworker.inventory.chat.v1'
+try{threads=JSON.parse(cowStore.read(key)||'[]')}catch{}
+const pending=new Set();function save(){try{cowStore.write(key,threads)}catch{$('chTip').textContent='前端模拟 · 仅本次页面有效'}}
+function face(cv,i){let old=g;g=cv.getContext('2d');g.clearRect(0,0,34,34);avatar(17,32,i,false);g=old}
+function redrawDock(){
+dock.replaceChildren()
+for(let i of collapsed){let b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=34;face(c,i);b.append(c,names[i]);b.onclick=()=>openJob(i);b.classList.toggle('unread',!!threads[i].unread);dock.append(b)}
+dock.scrollLeft=dock.scrollWidth
+}
+function hide(keep=true){
+if(active<0)return
+if(keep)collapsed.push(active)
+active=-1;win.hidden=true;redrawDock();closePanel();setRail(true)
+}
+function transcript(){
+let s=threads[active];log.replaceChildren()
+function bubble(msg,cls=''){let p=document.createElement('p');p.className=cls;p.textContent=msg;log.append(p)}
+bubble('我是'+names[active]+'助手。'+['可以帮你整理信息来源，提取和库存看板有关的讨论。','可以帮你梳理需求分类、版本和变更范围。','可以帮你对照飞书 PRD 和原型，找出需要确认的规则。','可以帮你整理 PRD、业务规则和需求用例。','可以帮你检查页面布局、状态和操作路径。','可以帮你准备测试场景和验收清单。','可以帮你查询版本记录和业务知识。','可以帮你梳理交付内容和研发反馈。'][people[active].grp])
+for(let m of s.msg){bubble(m.q,'mine');bubble(pending.has(m)?'正在整理…':m.a,pending.has(m)?'typing':'')}
+log.scrollTop=log.scrollHeight
+}
+function position(x,y){win.style.left=Math.max(8,Math.min(innerWidth-win.offsetWidth-8,x))+'px';win.style.top=Math.max(8,Math.min(innerHeight-win.offsetHeight-64,y))+'px'}
+function locate(){
+if(active<0)return
+let rect=W.getBoundingClientRect(),p=people[active],x=rect.left+rect.width*p.x/960
+position(x<innerWidth/2?Math.min(innerWidth-win.offsetWidth-22,rect.right-win.offsetWidth-16):Math.max(16,rect.left+16),(innerHeight-win.offsetHeight)/2-10)
+}
+window.openJob=function(i){if(i<18)return openLedger(people[i].grp);
+if(i===18)return reviewTask()
+if(active!==i)hide()
+closePanel();active=selected=i;setRail(true);let p=people[i];p.el.classList.add('sel')
+let s=threads[i]??={msg:[],draft:''};s.unread=false;collapsed=collapsed.filter(k=>k!==i);redrawDock()
+win.hidden=false;face($('chPic'),i);$('chTitle').textContent=p.name+'  ·  AI';$('chTeam').textContent=groups[p.grp]+'　/　工位 '+String(i+1).padStart(2,'0')
+box.placeholder='给'+p.name+'发消息…';box.value=s.draft;box.oninput()
+$('chPrompt').replaceChildren()
+for(let q of [profiles[i][0],'查看关联用例']){let b=document.createElement('button');b.textContent=q;b.onclick=()=>send(q);$('chPrompt').append(b)}
+locate();transcript();draw()
+}
+async function send(q){
+let i=active;if(i<0||!q.trim())return
+let s=threads[i],m={q:q.trim(),a:''};s.stamp=Date.now();s.msg.push(m)
+if(q===box.value){box.value='';box.oninput()}
+transcript()
+let answer=q==='查看关联用例'?'库存看板有 4 条用例：001 查看库存统计、002 组合查询、004 货位明细和 005 修改绑定。点击上方「关联档案」查看原文。':q===profiles[i][0]?profiles[i][1]:/上线|发布/.test(q)?profiles[17][1]:/使用率/.test(q)?profiles[7][1]:/空货位|绑定|库存|看板|用例|需求|版本|测试|原型|交付/.test(q)?profiles[i][1]:'当前是前端演示，还不能理解任意问题。试试「'+profiles[i][0]+'」，可以查看这个工位的示例回复。'
+m.a='回复中断，请重新发送';pending.add(m);save();transcript()
+try{m.a=(await askCoworker({channel:'office',role:names[i],text:m.q,history:s.msg.slice(-11,-1),example:answer},()=>({text:answer}))).text}
+catch{m.a='本地服务无响应，请重新发送'}
+setTimeout(()=>{pending.delete(m);if(active===i)transcript();else{s.unread=true;paintRail()}save()},520)
+}
+box.oninput=()=>{if(active<0)return;threads[active].draft=box.value;$('chSend').disabled=!box.value.trim();save()}
+$('chSend').onclick=()=>send(box.value)
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send(box.value)}}
+$('chClose').onclick=()=>hide(false);$('chMin').onclick=()=>hide()
+$('chContext').onclick=()=>openVault(active===13?2:active===14?3:0)
+head.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX-win.offsetLeft,e.clientY-win.offsetTop];head.setPointerCapture(e.pointerId)}
+head.onpointermove=e=>{if(drag)position(e.clientX-drag[0],e.clientY-drag[1])}
+head.onlostpointercapture=()=>drag=null
+window.addEventListener('resize',locate)
+const show=showPanel;showPanel=html=>{hide();show(html)}
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('vault').open){if(active>=0)hide();else closePanel()}}
+$('vault').addEventListener('close',()=>{if(active>=0){selected=active;people[active].el.classList.add('sel')}})
+const rail=$('agents'),search=$('findAI'),grid=$('teamGrid'),tl=$('talkList')
+$('shell').append(rail)
+let all=true
+const leads=staffSeats, titles=staffNames,roleName=i=>titles[people[i].grp]
+const frequent=[4,0,6,9,12,16],demo=[4,6,14,2,16,12],status=['分析中','整理中','编写中','设计中','待验收','待反馈']
+function paintRail(){
+let q="",ids=leads.filter(i=>(roleName(i)+groups[people[i].grp]+people.filter(p=>p.grp===people[i].grp).map(p=>p.name).join('')).toLowerCase().includes(q))
+grid.replaceChildren();tl.replaceChildren()
+$('shortTitle').textContent=q?'搜索结果 · '+ids.length:all?'全部同事':'常用同事'
+$('seeAll').textContent=q?'清除':all?'收起 ↑':'全部 8 位 ›'
+function entry(i,size){
+let b=document.createElement('button'),c=document.createElement('canvas')
+c.width=c.height=34;face(c,i);b.onclick=()=>openJob(i);b.title=groups[people[i].grp]+' · '+names[i];b.append(c);return b
+}
+for(let i of q||all?ids:frequent){
+let b=entry(i),s=document.createElement('small')
+s.textContent=threads[i]?.unread?'新消息':status[frequent.indexOf(i)]||'可对话'
+s.dataset.person=i;s.textContent=people[i].activity||'在岗';b.prepend(s);b.append(roleName(i));grid.append(b)
+}
+let recent=[].sort((a,b)=>(threads[b].stamp||0)-(threads[a].stamp||0))
+$('recentTitle').textContent=recent.length?'最近会话':'工作动态 · 模拟'
+for(let i of recent.length?recent:demo.filter(i=>ids.includes(i))){
+let b=entry(i),s=null,m=null,d=document.createElement('div'),time=document.createElement('time'),title=document.createElement('b'),p=document.createElement('p')
+b.className='talk'+(s?.unread?' unread':'');b.firstChild.style.background=themes[people[i].grp][1]
+time.textContent=s?.stamp?new Date(s.stamp).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):recent.length?'':['10:32','10:18','09:56','09:42','09:25','09:10'][demo.indexOf(i)]
+title.textContent=roleName(i);p.textContent=s?.draft?'[草稿] '+s.draft:m?pending.has(m)?'正在整理…':m.a:profiles[i][1]
+d.append(time,title,p);b.append(d);tl.append(b)
+}
+if(!ids.length)grid.append('未找到同事');if(window.paintRecent)paintRecent()
+}
+function setRail(on){
+document.body.classList.toggle('withRail',innerWidth>1100)
+rail.hidden=!on||active>=0
+if(!rail.hidden)paintRail()
+}
+function directory(){hide();closePanel();setRail(true)}
+$('fold').onclick=()=>setRail(false)
+$('roster').textContent='☰  AI 同事'
+$('roster').onclick=()=>{if(!rail.hidden)setRail(false);else directory()}
+$('seeAll').onclick=()=>{if(search.value){search.value='';all=false}else all=!all;paintRail()}
+$('newAI').onclick=()=>{search.value='';all=true;paintRail();search.focus();$('agentScroll').scrollTop=0}
+search.oninput=paintRail
+$('chMin').textContent='←';$('chMin').title='返回会话列表';$('chMin').setAttribute('aria-label','返回会话列表')
+$('chMin').onclick=directory
+$('chClose').onclick=()=>{hide(false);setRail(false)}
+head.onpointerdown=head.onpointermove=null
+document.onkeydown=e=>{if(e.key!=='Escape'||$('vault').open)return;if(!$('panel').hidden)closePanel();else if(active>=0)directory();else setRail(false)}
+setRail(true)
+
+
+})()
+</script>
+<!--ledger--><style>
+#ledger{width:min(1150px,96vw);max-width:none;height:min(830px,94dvh);max-height:none;border:1px solid #444d60;border-radius:16px;background:#171c27;color:#eff1fb;padding:0;overflow:hidden;--line:#343c4e;--green:#96e5c5}
+#ledger::backdrop{background:#080c17bb;backdrop-filter:blur(5px)}
+#ledger[open],#detail,#railList{display:flex;flex-direction:column}
+#ledger .lr{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#ledger button,#ledger input,#ledger select,#ledger textarea{background:#222938;color:inherit;border:1px solid #41495c;font:inherit;font-size:13px;padding:7px 11px;border-radius:7px;min-width:0}
+#ledger .go{background:#9fe2c3;color:#132d26;font-weight:bold}
+#ledger .top{padding:15px 21px;border-bottom:1px solid var(--line);background:#212737}
+#ledger h2{margin:0;font-size:19px;overflow-wrap:anywhere}
+#ledger .layout{display:grid;grid-template-columns:32% 1fr;flex:1;min-height:0}
+#railList{border-right:1px solid var(--line);background:#1d2330;padding:16px;gap:12px;min-height:0}
+#reqRows,#records{overflow:auto;scrollbar-width:thin;scrollbar-color:#455263 transparent;flex:1;min-height:0}
+#ledger .req{width:100%;display:block;text-align:left;margin-bottom:7px;padding:13px;background:transparent;border-color:transparent;overflow-wrap:anywhere}
+#ledger .req.on{border-color:#518173;background:#263d3b}
+#ledger .req strong{display:block;margin:4px 0;font-size:15px}
+#ledger .req span{float:right;color:#ffda98;font-size:12px}
+#ledger small{color:#aebbd0}
+#detail{min-width:0;min-height:0;padding:20px 24px;gap:12px;overflow:auto}
+#checkpoint{border-radius:10px;padding:12px 16px;background:#232f36;border:1px solid #35514e;overflow-wrap:anywhere;max-height:30vh;overflow:auto;flex:none}
+#checkpoint b{color:var(--green);font-size:12px;margin-right:14px}
+#checkpoint div+div{margin-top:6px}
+#records{min-height:120px}
+#records article{padding:10px 0;border-bottom:1px solid var(--line)}
+#records p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+#records button{padding:2px 6px;font-size:11px;color:#b5ddcf;float:right}
+#ledger textarea{width:100%;resize:vertical;min-height:65px;display:block}
+.editor{min-width:min(450px,80vw);max-width:90vw;border:1px solid #535b70;border-radius:13px;background:#191e2b;color:white}
+.editor::backdrop{background:#090b17aa}
+#ledger label{display:block;margin:12px 0}
+#ledger label>*{width:100%;display:block;margin-top:4px}
+#backList{display:none}
+@media(max-width:760px){#ledger .layout{display:flex}#detail,#railList{width:100%;padding:12px}#ledger:not(.selReq) #detail,#ledger.selReq #railList,#ledger .top small{display:none}#backList{display:block}#ledger .top{padding:9px}#ledger .lr{gap:5px}}
+</style>
+<style>
+#agents,#chatWin,#chDock{display:none!important}
+#thread{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--rail);padding:16px;gap:12px;background:#1b1f2b;border-right:1px solid #384051;z-index:12;overflow:auto}
+#thread .lr{display:flex;align-items:center;gap:6px}
+#thread .lr strong{font-size:16px}
+#thread select,#thread input,#thread textarea,#thread button{font:inherit;font-size:13px;color:inherit;background:#272d3d;border:1px solid #40485a;border-radius:8px;padding:6px 9px;min-width:0}
+#thread textarea{display:block;resize:vertical;width:100%;min-height:66px;background:#111722}
+#thread #sendReq{background:#9fe2c3;color:#172d27;font-weight:bold}
+#thread #records{overflow:auto;flex:1;min-height:125px;scrollbar-width:thin;scrollbar-color:#455263 transparent}
+#thread article{margin:8px 0 15px}
+#thread article p{margin:5px 0;background:#292f40;padding:10px 12px;border-radius:2px 11px 11px;font-size:13px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-wrap}
+#thread article.mine p{background:#344942;border-radius:11px 2px 11px 11px}
+#thread article button{display:block;background:none;border:0;color:#a6cdbd;font-size:11px;padding:1px 0}
+#thread #msgSearch{width:132px;margin-left:auto;font-size:12px}
+#thread #rqPick{width:100%;font-size:15px;font-weight:bold}
+#thread #quick{padding:11px 13px;background:#223238;border:1px solid #354e50;border-radius:10px;font-size:12px;overflow:auto;flex:none;max-height:23vh;overflow-wrap:anywhere}
+#quick b{color:#9de4c6;margin-right:7px}
+#quick div{margin-top:6px}
+#thread #quick button{font-size:11px;padding:2px 7px}
+#thread #compose{display:grid;gap:9px}
+#thread #who{flex:1}
+#thread #portrait{width:31px}
+#ledger{position:fixed;inset:0 0 0 var(--rail);margin:auto;width:calc(100vw - var(--rail) - 24px);height:calc(100dvh - 28px);z-index:13;box-shadow:0 0 0 14px #101522df}
+#ledger .layout{grid-template-columns:39% 1fr}
+#ledger #past{overflow:auto;flex:1}
+#past article{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #384252;padding:12px 0;font-size:13px}
+#ledger .hint{color:#b5c0d3;font-size:13px;margin:0}
+#ledger #quickTalk{display:none}
+@media(max-width:1100px){#thread{width:min(390px,100vw);display:none}body.talking #thread{display:flex}#ledger{inset:0;width:98vw}#ledger #quickTalk{display:block}}
+@media(max-width:760px){#ledger .layout{display:flex}}
+#crew{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}#thread #crew button{padding:1px;background:transparent;border:1px solid transparent}#thread #crew .chosen{background:#32423f;border-color:#84dab7}#crew canvas{width:100%}#thread #quick b{margin-right:10px}#thread #quick div{white-space:pre-wrap}#thread #records{min-height:90px}#thread #compose small{font-size:11px}@media(max-height:790px){#thread{gap:7px;padding:10px}#thread #quick{max-height:19vh}#thread textarea{min-height:48px}} .editor input,.editor textarea,.editor select,.editor button{font:inherit;background:#262f40;color:white;padding:8px;border:1px solid #454e63;border-radius:6px}.editor label,.editor label>*{display:block;margin:8px 0;width:100%}.editor .lr{display:flex}.editor .go{background:#a2dfbe;color:#152920}.editor textarea{min-height:80px}
+</style>
+<aside id="thread">
+<div class="lr"><button id="returnHome">‹ 首页</button><button hidden id="ccThread">审批</button><button class="right" id="viewList">需求列表</button><button id="newSide" aria-label="新建台账需求">＋</button></div>
+<button id="rqPick" aria-label="搜索并切换需求"></button>
+<div id="quick"></div>
+<div id="crew" aria-label="切换回复同事"></div><div class="lr" id="logBar"><small>本条讨论</small><small id="msgNum"></small><input type="search" id="msgSearch" placeholder="搜索本条聊天"></div>
+<div id="records"></div>
+<div id="compose"><textarea id="reqText" placeholder="写下想法，或向 AI 提问…"></textarea>
+<div class="lr"><canvas id="portrait" width="34" height="34"></canvas><select id="who" aria-label="选择回复的 AI"></select><button id="noteReq">存笔记</button><button id="sendReq">发送 ↑</button></div><small id="saveInfo">本机自动保存 · AI 回复为模拟</small></div>
+</aside>
+<style>
+#ledger .layout{grid-template-columns:32% 1fr}
+#ledger #detail{overflow:hidden;padding:20px 23px 0;gap:9px}
+#ledger #tabs{display:flex;gap:18px;border-bottom:1px solid #384150;overflow:auto;flex:none}
+#ledger #tabs button{border:0;background:none;border-bottom:3px solid transparent;color:#a8b4c8;padding:10px 0;border-radius:0;white-space:nowrap}
+#ledger #tabs .chosen{border-color:#93e3bf;color:#93e3bf}
+#workspace{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#475262 transparent;padding:5px 3px 20px 0;overflow-wrap:anywhere}
+#ledger #workspace .tile{border:1px solid #364151;background:#202735;padding:14px 16px;margin:0 0 13px;border-radius:10px}
+#workspace h3{margin:0 0 10px;font-size:15px}
+#workspace p{white-space:pre-wrap;margin:8px 0 12px;line-height:1.75}
+#workspace .mint{color:#9de5c4}
+#workspace .gold{color:#ffcf8a}
+#workspace a{display:inline-block;margin:3px 6px 4px 0;padding:6px 10px;font-size:12px;color:#addecf}
+#workspace .timeRow{border-left:2px solid #50736d;padding:0 0 12px 14px;margin-left:5px}
+#workspace .timeRow p{margin:4px 0}
+#workspace .stepsBar{display:flex;gap:5px;margin-bottom:12px}
+#workspace .stepsBar i{height:4px;flex:1;border-radius:5px;background:#3c4557}
+#workspace .stepsBar i.live{background:#9fe2c3}
+#workspace #checkpoint{max-height:none;margin-bottom:14px}
+#workspace #checkpoint div{margin:5px 0 12px}
+#workspace .docText{color:#dce1ef;font-size:14px}
+#ledger .req small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#thread #records article button{display:inline-block;margin-right:10px}
+#sheet{width:min(540px,94vw);max-height:90vh;overflow:auto}
+#sheet textarea{min-height:115px}
+#sheet p{white-space:pre-wrap;overflow-wrap:anywhere}
+#sheet::backdrop{background:#080b15a8}
+@media(max-width:760px){#ledger #detail{padding:12px}#ledger #tabs{gap:12px}#ledger #tabs button{font-size:12px}}
+</style>
+<dialog id="sheet" class="editor"><form id="sheetForm"><h2 id="sheetTitle"></h2><p id="sheetInfo"></p><label id="catLabel">成果类型<select id="sheetCat"></select></label><label><span id="sheetLabel"></span><textarea id="sheetText" maxlength="8000"></textarea></label><div class="lr"><button type="button" onclick="$('sheet').close()">取消</button><button class="go right" id="sheetSubmit">保存</button></div></form></dialog>
+<dialog id="ledger"><style>
+:root{--rail:clamp(315px,26vw,400px);--ink:#e8e9eb;--muted:#a0a2a9;--mint:#a4e3c7;--stroke:#34363c}
+body{background:#161719}
+#thread{background:#1c1d20;border-color:var(--stroke);padding:19px;color:var(--ink)}
+#thread button,#thread input,#thread select,#thread textarea,#ledger button,#ledger input,#ledger select,#ledger textarea{background:#27282c;border-color:#3a3b41;color:#e2e3e8}
+#thread #quick,#ledger .req.on,#ledger #checkpoint{background:#232e2b;border-color:#364942}
+#thread #records article p{background:transparent;padding:0 0 9px;line-height:1.85;font-size:14px}
+#thread #records article.mine p{background:#303135;padding:10px 13px;margin-left:12px}
+#thread #records article{margin:10px 0 18px}
+#thread #reqText{background:#242529}
+#thread #compose{background:#242529;border:1px solid #414247;padding:10px;border-radius:14px}
+#thread #compose textarea{border:none;padding:4px;outline:none}
+#thread #compose:focus-within{border-color:#759389}
+#thread small,#ledger small{color:#a2a5ad}
+#ledger{background:#18191c;border-color:var(--stroke);outline:0;box-shadow:0 0 0 16px #161719}
+#ledger .top,#railList,#ledger #workspace .tile{background:#202125;border-color:var(--stroke)}
+#ledger .go,#ledger .primary,#thread #sendReq{color:#142f24;background:var(--mint);border-color:var(--mint)}
+#ledger.focus{margin:0;inset:0 0 0 var(--rail);width:calc(100vw - var(--rail));height:100dvh;border:0;border-radius:0;box-shadow:none}
+#ledger.focus .layout,#ledger.focus .top,#ledger:not(.focus) #guidePage,body:has(#ledger.focus[open]) #thread :is(#crew,#quick,#newSide,#noteReq,#logBar,#records article button){display:none}
+#guidePage{display:flex;flex-direction:column;height:100%;font-size:14px;line-height:1.7;color:var(--ink)}
+#guidePage .row,#walkFoot,#walkNav,#walkSteps,#guidePage .item,#guidePage .step{display:flex;align-items:center;gap:10px}
+#walkNav{border-bottom:1px solid var(--stroke);height:64px;flex:none;padding:0 26px;color:#a7a9b0;font-size:13px}
+#walkNav strong{color:#f3f3f4}
+#walkMain{display:flex;flex-direction:column;min-height:0;flex:1;width:min(100%,960px);margin:auto;padding:0 clamp(17px,4vw,66px)}
+#walkSteps{padding:25px 0;gap:0;flex:none}
+#guidePage .step{font-size:13px;color:#95989f;white-space:nowrap;gap:8px}
+#guidePage .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#303136;font:600 12px monospace}
+#guidePage .active,#guidePage .done,#guidePage .code{color:var(--mint)}
+#guidePage .active .num{background:var(--mint);color:#142e24}
+#guidePage .done .num{background:#253e36}
+#guidePage .line{height:1px;background:#373a3f;flex:1;margin:0 12px}
+#walkBody{overflow:auto;scrollbar-width:thin;scrollbar-color:#414449 transparent;flex:1;padding:4px 4px 18px 0}
+#guidePage .code{font-size:12px;letter-spacing:.4px}
+#guidePage h1{font-size:clamp(21px,2.1vw,29px);margin:6px 0;line-height:1.45}
+#guidePage h2{font-size:16px;margin:0}
+#guidePage .lead{margin:0 0 23px;color:#a9abb2}
+#guidePage .card{border:1px solid #393b41;background:#1f2024;border-radius:13px;overflow:hidden;margin:14px 0}
+#guidePage .bar{background:#28292e;padding:10px 18px;color:#d4d5db;font-size:13px}
+#guidePage .dots{font-size:10px;letter-spacing:4px;color:#777981}
+#guidePage .board,#guidePage .diff{padding:18px}
+#guidePage .row{flex-wrap:wrap}
+#guidePage .cellgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:16px 0 24px}
+#guidePage .cellgrid span{background:#28443d;color:#ace6d0;border-radius:5px;text-align:center;font:14px/36px Consolas}
+#guidePage .cellgrid .empty{background:#34353c;color:#aaaeb9}
+#guidePage .cellgrid .sel{outline:2px solid #b6abff;background:#423c60;color:#ebe5ff}
+#guidePage .cellgrid .filled{background:#315e4b;outline-color:#93dfbd}
+#guidePage .emptybox{background:#191a1e;color:#9fa1ac;text-align:center;margin-top:12px;padding:25px 12px;border-radius:8px}
+#guidePage .emptybox button{display:block;margin:10px auto 0}
+#guidePage .binTag{color:#c4baff;background:#36324a;padding:2px 8px;border-radius:5px}
+#guidePage .tip,#guidePage .minus,#guidePage .plus{padding:12px 15px;border-radius:8px}
+#guidePage .tip{background:#342e23;color:#ecd39e;margin-top:15px}
+#guidePage .minus{background:#37272b;color:#f4b8bb}
+#guidePage .plus,#guidePage .good{background:#21372f;color:#b0e7ce;margin:8px 0}
+#guidePage .item{align-items:start;padding:18px;border-bottom:1px solid var(--stroke)}
+#guidePage .item b{color:var(--mint)}
+#guidePage .item p{margin:4px 0;color:#b9bbc4;overflow-wrap:anywhere}
+#guidePage h2+.row{margin:12px 0}
+#walkFoot{padding:16px 0 20px;border-top:1px solid var(--stroke);flex-wrap:wrap;flex:none}
+#walkFoot .primary{padding:10px 17px;font-weight:600}
+#guidePage button:disabled{opacity:.42;cursor:default}
+#handoff{background:#252629;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center}
+#handoff canvas{width:40px;image-rendering:pixelated}
+#handoff small{display:block;font-size:12px}
+#thread:not(.guided) #handoff{display:none}
+#thread.guided #who{pointer-events:none;appearance:none;border:0;padding:0}
+#thread.guided #rqPick{font-size:13px}
+#walkNav button{background:transparent}
+#ledger #launch{margin:0 0 14px;width:100%;padding:11px}
+@media(max-width:1100px){#ledger.focus{width:100%;inset:0}body.talking #thread{z-index:20}#walkNav{padding:0 12px}#walkNav .crumb{display:none}}
+@media(min-width:1101px){#walkChat{display:none}}
+@media(max-width:640px){#walkSteps{padding:15px 0}#guidePage .step{font-size:11px;gap:3px}#guidePage .num{width:17px;height:17px}#guidePage .line{margin:0 4px}#walkFoot small{width:100%;order:-1}#guidePage .diff,#guidePage .board{padding:12px}#walkNav{gap:5px}#walkNav button{padding:6px}#guidePage .cellgrid{gap:4px}}
+</style>
+<style>
+#guidePage .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.metrics div{padding:16px;background:#282a30;border-radius:10px}
+.metrics strong{display:block;font-size:24px}
+.fake{background:#36383f;color:#c2c4ca;border-radius:6px;padding:5px 12px}
+#guidePage table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+#guidePage td,#guidePage th{text-align:left;padding:11px 4px;border-bottom:1px solid #36383e}
+#guidePage th{color:#a8acb6;font-weight:500}
+#guidePage input{accent-color:#93dcbc}
+@media(max-width:600px){#guidePage table{font-size:11px}#guidePage .metrics div{padding:6px}#guidePage .metrics strong{font-size:17px}}
+</style><section id="guidePage">
+<div id="walkNav"><strong>Coworker</strong><span class="crumb"> /　中控系统　 /　库存看板</span><small class="right">本地演示</small><button id="walkChat">对话</button><button id="toList">台账</button><button id="toRoom">办公室</button></div>
+<div id="walkMain"><div id="walkSteps"></div><div id="walkBody"></div><div id="walkFoot"><button id="prev">‹ 上一步</button><small id="hint"></small><button class="right primary" id="next"></button></div></div>
+</section>
+
+<div id="dbWarning" role="alert" hidden style="background:#762e23;color:white;padding:6px"></div><div class="lr top"><h2>需求列表</h2><small id="storageNote">本机保存 · AI 回复为模拟</small><button class="right go" id="addReq">＋ 台账需求</button><button id="exitLedger">返回办公室</button></div>
+<div class="layout">
+<section id="railList"><input type="search" id="reqSearch" placeholder="搜索编号、需求、进度或聊天"><div class="lr"><select id="reqFilter"></select><small id="total"></small></div><div id="reqRows"></div><button id="historySeats">从旧工位聊天导入记录</button></section>
+<section id="detail"><div class="lr"><button id="backList">‹ 列表</button><small id="reqCode"></small><button class="right" id="copyReq">复制本机链接</button><button id="editReq">更新进度</button></div>
+<h2 id="reqTitle"></h2><div id="tabs"></div><div id="progressHome" hidden><div id="checkpoint"></div></div><div id="workspace"></div></section>
+</div>
+<dialog class="editor" id="editBox"><form id="reqForm"><h2 id="editHeading"></h2><label>需求名称<input id="reqName" required maxlength="90"></label><label>阶段<select id="reqState"></select></label><label>上次做到哪里<textarea id="lastStep" maxlength="1500"></textarea></label><label>下一步<textarea id="nextStep" maxlength="1500"></textarea></label><div class="lr"><button type="button" onclick="$('editBox').close()">取消</button><button class="right go">保存进度</button></div></form></dialog>
+<dialog class="editor" id="oldBox"><h2>原工位记录</h2><p id="oldTarget"></p><input id="oldSearch" type="search" placeholder="查找原工位或消息"><div id="oldRows" style="max-height:48vh;overflow:auto;max-width:510px;overflow-wrap:anywhere"></div><button onclick="$('oldBox').close()">完成</button></dialog>
+</dialog>
+<script>
+(()=>{
+const roles=staffNames,seats=staffSeats,phases=['待分析','待确认','产品设计','原型设计','原型已确认','研发中','测试验收','待上线','已上线','暂缓','进行中','部分上线']
+const db='coworker.ledger.v1',el=$,dlg=$('ledger'),now=()=>Date.now(),clock=n=>n?new Date(n).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'示例',txt=(id,v)=>$(id).textContent=v
+function node(tag,v){let n=document.createElement(tag);n.textContent=v;return n}
+function opts(id,arr){arr.forEach(s=>$(id).add(new Option(s,s)))}
+opts('who',roles);opts('reqState',phases);opts('reqFilter',['全部阶段',...phases])
+let rows=[],cur,editing,old=[]
+try{rows=JSON.parse(cowStore.read(db)||'[]');old=JSON.parse(cowStore.read('coworker.inventory.chat.v1')||'[]')}catch{}
+if(!rows.length)rows=[
+['INV-01','空货位绑定型材','待确认','已核对 UC-INV-004 和 005。空货位没有明细行，现有修改入口会消失。','确认是否在选中货位旁新增「绑定型材」按钮。',2],
+['INV-02','库存使用率计算口径','待分析','原型把有货、锁定、异常一起计入分子，样例结果为 69.5%。','请业务方确认禁用货位要不要计入分母。',3],
+['INV-03','查询结果与货位图联动','原型设计','已核对五个查询条件和清除选择逻辑。','区分零匹配和未筛选时的图例。',4],
+['INV-04','库存明细导出范围','待确认','原型中存在两个导出按钮，样例未定义操作范围。','确认跨页勾选和筛选结果的优先级。',1]
+].map(([id,title,state,last,next,r])=>({id,title,state,last,next,r,draft:'',messages:[{by:roles[r],text:last+'\n'+next}]}))
+const drinks=['配方与甜度','杯型与定价','小程序上架','店员操作卡']
+const stepsTea=['核对大杯定价','确认拆分范围','评审产品规则','试用点单原型','处理试饮反馈','复现售罄缺陷','修复并复测','核实门店首单','新品已上市']
+const freshTea=()=>({id:'TEA-01',title:'夏季新品「杨枝甘露」上市',state:'待分析',last:'店长例会 · 月底推出芒果新品',next:stepsTea[0],messages:['周一例会 · 夏天出个芒果新品，月底上。','门店群 · 店员建议大杯卖 18 元。','区域群 · 区域经理要求大杯统一 16 元。'].map(text=>({by:'信息采集助手 · 示例',text})),draft:'',r:0,step:0}
+)
+const tea=rows.find(x=>x.id==='TEA-01')||freshTea()
+if(!rows.includes(tea))rows.push(tea)
+function children(p){return rows.filter(x=>x.parent===p.id)}
+function parentOf(x){return rows.find(p=>p.id===x.parent)}
+function pathName(x){return x.parent?parentOf(x).title+' › '+x.title:x.title}
+function rollup(p){
+let a=children(p)
+if(!a.length)return
+let live=a.filter(x=>x.state==='已上线').length,confirmed=a.filter(x=>x.docs?.some(d=>d.state==='已确认')).length
+p.state=live===a.length?'已上线':live?'部分上线':a.every(x=>x.state===a[0].state)?a[0].state:'进行中'
+p.summary=live?p.state+' '+live+'/'+a.length:'成果已确认 '+confirmed+'/'+a.length
+if(p!==tea)p.next=a.filter(x=>x.state!=='已上线').map(x=>x.title+' · '+x.state).join('，')||'全部子需求已上线'
+}
+function record(x,text){x.ts=now();x.messages.push({by:'需求管理',text,event:true,ts:x.ts})}
+function splitInto(names){
+for(let title of names){
+let i=1;while(rows.some(x=>x.id===cur.id+'.'+i))i++
+rows.push({id:cur.id+'.'+i,parent:cur.id,title,state:'待分析',last:'已确认拆分范围',next:'确认具体规则',draft:'',messages:[],docs:[],delivery:[],r:3,ts:now()})
+}
+record(cur,'确认拆分 · '+names.join('、'));rollup(cur)
+}
+function inspect(x){document.body.classList.remove('talking');tab=0;open(x);ws.scrollTop=0}
+function family(){
+let a=children(cur),p=parentOf(cur)
+if(p){
+let card=tile(lane(action('↑ '+p.title,()=>inspect(p)),node('small','依赖于 '+(cur.dep||'无'))))
+if(p===tea)return
+let select=node('select',''),dep=node('select','')
+for(let x of rows.filter(x=>!x.parent&&x!==tea&&x.id!=='INV-04'))select.add(new Option(x.title,x.id,false,x===p))
+dep.add(new Option('无依赖',''))
+function circular(x){while(x){if(x===cur)return true;x=rows.find(y=>y.id===x.dep)}}
+for(let x of rows.filter(x=>x.parent&&x.parent!==tea.id&&!circular(x)))dep.add(new Option(x.id+' '+x.title,x.id,false,x.id===cur.dep))
+card.append(lane(node('small','所属需求'),select,node('small','依赖于'),dep,action('保存关系',()=>{
+let dest=rows.find(x=>x.id===select.value)
+if(dest!==p&&!confirm('移至「'+dest.title+'」并保留原编号和记录？'))return
+cur.parent=dest.id;cur.dep=dep.value
+record(cur,'所属需求 '+dest.id+' · 依赖于 '+(cur.dep||'无'))
+if(dest!==p){record(p,'移出 '+cur.id);record(dest,'移入 '+cur.id);if(!children(p).length){delete p.summary;p.state='待分析';p.next='重新确认范围'}else rollup(p)}
+inspect(cur)
+})))
+return
+}
+if(cur===tea)teaStory(a)
+if(cur.id==='INV-04'||cur===tea&&!a.length)return
+let bar=lane(node('b',a.length?'子需求 · '+cur.summary:'需求拆分'))
+if(cur!==tea)bar.append(action(a.length?'＋ 添加子需求':'拆分子需求',()=>{
+let seed=cur.title.includes('导出')?'导出范围规则\n跨页勾选与清空\n导出字段配置':''
+popup('确认拆分方案','每行填写一个子需求及范围。确认后各自推进，父需求汇总进度。','子需求',seed,'确认拆分',str=>{
+let names=[...new Set(str.split('\n').map(t=>t.trim()).filter(t=>t&&!a.some(x=>x.title===t)))]
+if(!names.length){alert('请填写新的子需求名称');return false}
+splitInto(names)
+})
+},'right'))
+let card=tile(bar)
+for(let x of a)card.append(lane(action(x.id+' · '+x.title,()=>inspect(x)),node('small',(x.dep?'依赖 '+x.dep+' · ':'')+x.state)))
+let m=cur.messages.findLast(v=>v.by==='我')
+if(m&&!m.copied&&a.length){
+let match=a.find(x=>m.text.includes(x.title)||m.text.includes(x.id))
+let pick=node('select','')
+for(let x of a)pick.add(new Option(x.title,x.id,false,x===match))
+card.append(node('small',(match?'建议归档 · ':'最近发言 · ')+m.text.slice(0,60)),lane(pick,action('复制到子需求',()=>{
+let x=a.find(y=>y.id===pick.value);x.messages.push({...m,by:'我 · 来自 '+cur.id});m.copied=x.id;record(cur,'发言已复制至 '+x.id);inspect(cur)
+})))
+}
+}
+function teaStory(a){
+let t=tea.step,box=tile(lane(elx('b','🥭  夏日茶铺   /   '+(t+1)+' / 9','gold'),node('small','互动演示 · 本机模拟'),action('看办公室',()=>{dlg.close();document.body.classList.remove('talking')},'right')),node('h3',stepsTea[t]))
+box.classList.add('mango')
+let line=s=>box.append(node('p',s)),buttons=(...b)=>box.append(lane(...b)),go=(s,f)=>action(s,f,'go')
+function advance(msg){
+tea.step++;tea.last=msg;tea.next=stepsTea[t+1];tea.r=[0,2,3,4,7,5,5,7,6][t+1]
+record(tea,msg);inspect(tea)
+}
+function doc(x,body,k=1){x.docs.unshift({k,body,state:'已确认',ver:1+x.docs.filter(d=>d.k===k).length,ts:now()});record(x,body)}
+function evidence(x,i,body){x.delivery.unshift({i,body,ts:now()});record(x,body)}
+if(t===0){
+line('周一店长例会  ·  “月底上一个芒果新品。”')
+line('门店群的店员建议大杯卖 18 元，区域群的经理要求统一卖 16 元。两条原话都保留在讨论里。')
+buttons(...[16,18].map(v=>go('采用 ¥'+v,()=>{tea.price=v;advance('大杯定价意向 ¥'+v+'，待核算成本')})))
+}else if(t===1){
+line('需求分析师建议分成四项。配方决定成本和操作步骤，定价确定后再做点单页。')
+drinks.forEach((v,i)=>line('0'+(i+1)+'   '+v+'　·　'+['确定甜度','依赖配方','依赖定价，需原型','依赖配方，跳过原型'][i]))
+buttons(go('确认拆分为 4 条',()=>{splitInto(drinks);children(tea).forEach((x,i)=>{x.dep=['','TEA-01.1','TEA-01.2','TEA-01.1'][i];x.state='产品设计'});advance('已确认拆分，进入规则评审')}))
+}else if(t===2){
+let rules=['芒果、椰奶、西米。三分糖、半糖、全糖。','成本已核算，中杯 ¥12，大杯 ¥'+tea.price+'。','选杯型联动价格，缺货显示售罄并禁止提交。','按订单甜度制作，交杯前核对杯型和甜度。']
+rules.forEach((s,i)=>line(drinks[i]+' · '+s))
+buttons(go('确认上述四条规则',()=>{a.forEach((x,i)=>{doc(x,rules[i]);x.last=rules[i];x.state=i===2?'原型设计':'研发中';x.next=i===2?'试用点单页':'等待验收'});advance('四条产品规则已确认')}))
+}else if([3,5,6].includes(t)){
+let sold=t>3,fixed=t===6
+line(t===3?'切换杯型，核对价格，再试下一单。':fixed?'研发已修复。检查售罄按钮是否禁用，再确认复测。':'芒果用完了。试着提交一杯售罄商品。')
+let cup=node('select',''),sweet=node('select',''),result=node('p',''),buy=action('',order)
+for(let v of ['中杯','大杯'])cup.add(new Option(v))
+for(let v of ['三分糖','半糖','全糖',...(tea.change==='调整当前版本'?['零糖版']:[])])sweet.add(new Option(v))
+let price=()=>cup.selectedIndex?tea.price:12
+cup.onchange=()=>buy.textContent=fixed?'已售罄 · 不可下单':'模拟下单 ¥'+price()
+cup.onchange();buy.disabled=fixed
+buttons(node('b','🥤 杨枝甘露 · '+(sold?'售罄':'在售')),cup,sweet,buy);box.append(result)
+function order(){
+result.textContent=sold?'错误 · 售罄订单仍被接受！已登记 Jira TEA-17。':'试单成功 · '+cup.value+' / '+sweet.value+' / ¥'+price()
+if(sold&&!tea.bug){tea.bug=true;evidence(a[2],1,'TEA-17 售罄仍能下单 · 待修复');save()}
+next.disabled=false
+}
+let next=go(['确认原型','模拟修复并复测','确认复测通过'][t===3?0:t-4],()=>{
+if(t===3){doc(a[2],'杯型切换、甜度选择与价格联动试单通过',3);a[2].state='研发中';advance('原型已确认，进入研发')}
+else if(t===5){evidence(a[2],0,'修复 TEA-17，待复测');advance('已修复，等待复测')}
+else{a.forEach((x,i)=>{x.state=i===3?'待上线':'已上线';x.next=i===3?'核实首单':'已核实';x.last=i===3?'操作卡待现场核实':'发布已核实';evidence(x,0,'GitLab Issue 已关闭');evidence(x,1,['试饮通过','价签核对通过','TEA-17 复测通过','操作培训通过'][i]);if(i<3)evidence(x,2,['配方已启用','收银价目已生效','线上菜单已可见'][i])});advance('部分上线 3/4 · 操作卡待核实')}
+})
+next.disabled=!fixed&&!(sold&&tea.bug);buttons(next)
+}else if(t===4){
+line('试饮会 · 老板想加一个零糖版。影响配方和小程序，定价与操作卡保持原样。')
+buttons(...['调整当前版本','纳入下一版本','暂缓'].map(v=>action(v,()=>{
+tea.change=v;for(let x of [a[0],a[2]]){record(x,'零糖版 · '+v);if(v==='调整当前版本')doc(x,x.docs.find(d=>d.k===1&&d.state==="已确认").body+' 新增零糖版。');x.state='测试验收'}
+advance('零糖版 · '+v)
+})))
+}else if(t===7){
+line('部分上线 3/4 · GitLab 已关闭，门店还没有按操作卡完成首单。')
+buttons(go('模拟首单并核实操作卡',()=>{let x=a[3];evidence(x,2,'门店收银 #001 · 店员按卡制作并交杯');x.state='已上线';x.last='首单已交杯';x.next='已核实';advance('收银 #001 · 首杯已交付')}))
+}else{
+line('已上线 4/4 · 大杯 ¥'+tea.price+' · 零糖版'+tea.change+'。首单 #001 已按操作卡完成。')
+buttons(action('回看决策记录',()=>switchTab(4)),action('重新演示',()=>{
+if(!confirm('重置夏日茶铺及其四条子需求的全部本机对话、草稿和进度？其他需求保持不变。'))return
+rows=rows.filter(x=>x.parent!==tea.id)
+for(let k of Object.keys(tea))delete tea[k]
+Object.assign(tea,freshTea());inspect(tea)
+}))
+}
+}
+
+cur=rows.find(x=>'#req-'+x.id===location.hash)||[...rows].sort((a,b)=>(b.ts||0)-(a.ts||0))[0]
+function save(){paintRecent();try{cowStore.write(db,rows)}catch{txt('storageNote','本地存储不可用 · 仅本页有效');txt('saveInfo','存储失败，仅本页有效')}}
+function rankMatch(q,x){return q&&[x.id,x.title].some(v=>v.toLowerCase().includes(q))?1:0}
+function list(){
+let query=$('reqSearch').value.trim().toLowerCase(),count=0
+$('reqRows').replaceChildren()
+for(let x of [...rows].sort((a,b)=>rankMatch(query,b)-rankMatch(query,a)||(b.ts||0)-(a.ts||0))){
+if($('reqFilter').selectedIndex&&x.state!==$('reqFilter').value)continue
+if(![x.id,x.title,x.last,x.next,x.recent,x.draft,...(x.docs||[]).map(d=>d.body),...x.messages.map(m=>m.text)].join(' ').toLowerCase().includes(query))continue
+let b=node('button','');b.className='req'+(x===cur?' on':'');b.append(node('span',x.summary||x.state),node('small',x.id+' · '+clock(x.ts)),node('strong',pathName(x)),node('small',x.draft?'[草稿] '+x.draft.slice(0,45):'下一步 · '+(x.next||'待补充')))
+b.onclick=()=>{open(x);if(query&&x.messages.some(m=>m.text.toLowerCase().includes(query))){$('msgSearch').value=query;messages()}}
+$('reqRows').append(b);count++
+}
+txt('total',count+' 条需求');if(!count)$('reqRows').append('未找到匹配需求')
+}
+function messages(){
+let q=$('msgSearch').value.toLowerCase(),log=$('records');log.replaceChildren()
+for(let m of cur.messages){
+if(m.event||!m.text.toLowerCase().includes(q))continue
+let a=node('article','')
+a.classList.toggle('mine',m.by==='我');a.append(node('small',m.by+'　'+clock(m.ts)),node('p',m.text));log.append(a)
+}
+txt('msgNum',log.childElementCount+' 条');if(!log.childElementCount)log.append(q?'没有匹配的消息':'在这里记录第一次讨论。')
+log.scrollTop=q?0:log.scrollHeight
+}
+function open(x,r,show=true){
+if(x.parent){let p=parentOf(x);p.ts=Math.max(p.ts||0,x.ts||0);rollup(p)}else rollup(x)
+$('editReq').hidden=!!children(x).length||x===tea||parentOf(x)===tea
+
+document.body.classList.remove('home');txt('roster','首页')
+if(x!==inv&&isGuide()){styleFocus(false);show=true}
+if(x!==cur)tab=0;cur=x;if(r!==undefined)cur.r=r
+if(show&&!dlg.open)dlg.show()
+dlg.classList.add('selReq')
+txt('reqTitle',x.title);txt('reqCode',x.id+'　·　'+x.state+'　·　'+clock(x.ts))
+$('checkpoint').replaceChildren()
+for(let [k,v] of [['上次进度',x.last],...(x.recent?[['最近讨论',x.recent]]:[]),['下一步',x.next]]){let line=node('div','');line.append(node('b',k),v||'待补充');$('checkpoint').append(line)}
+$('who').selectedIndex=x.r;$('reqText').value=x.draft;$('msgSearch').value='';txt('copyReq','复制本机链接');list();messages();redraw();save()
+}
+function edit(create,seed){
+
+if(!create&&$('editReq').hidden)return
+editing=!create
+for(let id of ['nextStep','reqState'])$(id).closest('label').style.display=create?'none':''
+$('lastStep').closest('label').firstChild.nodeValue=create?'想加什么功能？（选填）':'上次做到哪里'
+$('reqForm').querySelector('.go').textContent=create?'创建并开始讨论':'保存进度'
+$('reqName').placeholder='例如：库存列表支持按库区筛选'
+txt('editHeading',create?'新建需求':'更新进度')
+$('reqName').value=create?'':cur.title;$('reqState').value=create?phases[0]:cur.state;$('lastStep').value=create?'':seed||cur.last;$('nextStep').value=create?'':cur.next;$('editBox').showModal()
+}
+$('reqForm').onsubmit=e=>{
+e.preventDefault();let title=$('reqName').value.trim();if(!title)return
+if(!editing){cur={id:'REQ-'+String(rows.filter(x=>x!==tea&&!x.parent).length+1).padStart(3,'0'),messages:[],draft:'',r:3};rows.push(cur)
+let idea=$('lastStep').value.trim()
+if(idea)cur.messages.push({by:'我',text:idea,ts:now()})
+$('lastStep').value=idea.slice(0,90)||'已新建需求'
+$('nextStep').value='和产品设计师确认需求范围'
+styleFocus(false);dlg.close();tab=0}
+delete cur.recent;Object.assign(cur,{title,state:$('reqState').value,last:$('lastStep').value.trim(),next:$('nextStep').value.trim(),ts:now()})
+cur.messages.push({by:'进度记录',text:[cur.state,cur.last,cur.next&&'下一步 · '+cur.next].filter(Boolean).join('\n'),ts:now()})
+$('editBox').close();$('reqSearch').value='';$('reqFilter').selectedIndex=0;if(editing)open(cur,undefined,false);else talk(3)
+}
+function trackDiscussion(text){
+let clip=text.replace(/\s+/g,' ').slice(0,68)
+cur.recent='正在讨论 · '+clip+(text.length>68?'…':'')
+}
+function autoDraft(k,body,guide=false,target=cur){
+let d=target.docs.find(x=>x.k===k)
+if(!d||!d.auto||d.guide!==guide||d.state!=='待确认'){
+d={k,auto:true,guide,ver:target.docs.filter(x=>x.k===k).length+1,state:'待确认',body:''}
+target.docs.unshift(d)
+}
+d.ts=now()
+d.body=guide?body:[d.body,body].filter(Boolean).join('\n')
+}
+const waiting=new Set()
+async function send(note){
+if(isGuide())return guideReply()
+const text=$('reqText').value.trim(), target=cur, r=target.r
+if(!text||(!note&&waiting.has(target)))return
+const role=roles[r], history=target.messages.filter(m=>m.by!=='我的笔记').slice(-12)
+target.messages.push({by:note?'我的笔记':'我',text,ts:now()})
+if(!note){trackDiscussion(text);waiting.add(target)}
+target.ts=now();target.draft='';open(target,undefined,false);$('reqText').focus()
+if(note)return
+const allowDraft=!children(target).length&&target!==tea
+const request={channel:'ledger',role,text,history,allowDraft,
+  requirement:{id:target.id,title:target.title,state:target.state,parent:target.parent,last:target.last,next:target.next},
+  confirmed:(target.docs||[]).filter(d=>d.state==='已确认')}
+try{
+  const result=await askCoworker(request,()=>{
+    const draft=allowDraft&&[2,3,4].includes(r)&&!/[?？]$/.test(text)?
+      {k:r===4?3:/用例/.test(text)?2:/规则|默认|必须/.test(text)?1:0,body:text}:null
+    return {text:['先核对会议纪要和群聊的出处。','建议按当前阶段整理待办。','建议先确认规则冲突与影响范围。','建议在 PRD 中补齐前置条件和异常流程。','建议检查页面入口和空状态。','建议分别验证正常和异常路径。','建议核对历史决策依据。','建议核实研发收到的版本和发布依据。'][r]+(draft?' 已记入待确认草稿。':' 讨论已记录。'),draft}
+  })
+  const d=result.draft
+  if(allowDraft&&!children(target).length&&d&&[0,1,2,3].includes(d.k)&&typeof d.body==='string'&&d.body.trim()){
+    autoDraft(d.k,d.body,false,target)
+    if(cur===target)tab=0
+  }
+  target.messages.push({by:role+(result.real?' · 真实 AI':' · 模拟'),text:result.text,ts:now()})
+}catch{
+  target.messages.push({by:'系统',text:'未收到回复，请检查本地服务后重新发送。',ts:now()})
+}finally{
+  waiting.delete(target)
+  target.ts=now()
+  if(cur===target){messages();redraw()}else list()
+  save()
+}
+}
+$('who').onchange=()=>{cur.r=$('who').selectedIndex;redraw();save()}
+$('reqText').oninput=e=>{cur.draft=e.target.value;save();list()}
+$('reqText').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')send(false)}
+$('sendReq').onclick=()=>send(false);$('noteReq').onclick=()=>send(true)
+$('reqSearch').oninput=$('reqFilter').onchange=list;$('msgSearch').oninput=messages
+$('addReq').onclick=()=>edit(true);$('editReq').onclick=()=>edit(false)
+$('backList').onclick=()=>dlg.classList.remove('selReq')
+$('exitLedger').onclick=()=>dlg.close()
+$('copyReq').onclick=async()=>{let url=location.href.split('#')[0]+'#req-'+cur.id;try{await navigator.clipboard.writeText(url);txt('copyReq','已复制本机链接')}catch{prompt('本机需求链接',url)}}
+function oldRows(){
+let out=$('oldRows');out.replaceChildren()
+old.forEach((s,i)=>{if(!s)return
+let pairs=s.msg.map(m=>m.q+'\n'+m.a);if(s.draft)pairs.push('草稿 · '+s.draft)
+pairs.forEach((v,k)=>{if(!(names[i]+v).includes($('oldSearch').value))return
+let key=i+'-'+k+'-'+v,added=cur.messages.some(m=>m.origin===key),b=node('button',added?'已归入':'复制到此需求');b.disabled=added;b.onclick=()=>{cur.messages.push({by:names[i]+' · 原工位',text:v,origin:key,ts:now()});cur.ts=now();open(cur);oldRows()};out.append(node('b',names[i]),node('p',v),b,node('hr',''))})})
+if(!out.childElementCount)out.append('当前浏览器没有匹配的旧聊天。')
+}
+$('historySeats').onclick=()=>{try{old=JSON.parse(cowStore.read('coworker.inventory.chat.v1')||'[]')}catch{}txt('oldTarget','复制到 '+cur.id+' · '+cur.title+'，保留原记录');oldRows();$('oldBox').showModal()}
+$('oldSearch').oninput=oldRows
+window.openLedger=r=>{styleFocus(false);closePanel();open(cur,r);if(r===undefined)dlg.classList.remove('selReq')}
+$('track').textContent='需求列表';$('track').onclick=()=>openLedger()
+
+function paintRecent(){
+let q=$('findAI').value.trim().toLowerCase(),stage=$('stageHome').value
+let latest=rows.filter(x=>(q||stage||!x.parent)&&(!stage||stage===x.state)&&(!q||[x.title,x.id,x.last,x.next,x.recent,x.draft,...(x.docs||[]).map(d=>d.body),...x.messages.map(m=>m.text)].join(' ').toLowerCase().includes(q))).sort((a,b)=>rankMatch(q,b)-rankMatch(q,a)||(b.ts||0)-(a.ts||0))
+$('agentScroll').classList.toggle('filtering',!!(q||stage))
+txt('teaStart','🥭　夏日茶铺 · '+(tea.step?'继续演示':'开始演示')+'　'+(tea.step+1)+'/9　→');$('teaStart').onclick=()=>inspect(tea)
+txt('currentHome','当前需求 · '+cur.title+'  ›')
+let title=$('recentTitle'),all=node('button','全部需求  ›'),box=$('talkList')
+all.onclick=()=>{openLedger();$('reqSearch').value=q;$('reqFilter').selectedIndex=stage?phases.indexOf(stage)+1:0;list()}
+title.replaceChildren(node('b',(q||stage?'搜索结果':'最近需求')+' · '+latest.length),all);box.replaceChildren()
+function more(i){
+for(let x of latest.slice(i,i+20)){
+let btn=node('button',''),d=node('div',''),status=node('span',x.summary||x.state)
+btn.className='talk'+(x===cur?' active':'')
+let summary=x.draft?'[草稿] '+x.draft:x.recent||x.last||x.next||'等待讨论'
+d.append(node('time',clock(x.ts)),node('b',pathName(x)),node('p',summary))
+btn.append(status,d);btn.title=x.id+' · '+x.title+'\n'+summary
+btn.onclick=()=>{cur=x;tab=0;$('reqSearch').value='';$('reqFilter').selectedIndex=0;if(x===tea||x.parent||children(x).length)inspect(x);else talk();if(q&&x.messages.some(m=>!m.event&&m.text.toLowerCase().includes(q))){$('msgSearch').value=q;messages()}}
+box.append(btn)}
+if(i+20<latest.length){let b=node('button','查看更多需求 ↓');b.onclick=()=>{b.remove();more(i+20)};box.append(b)}
+}
+more(0)
+if(!latest.length)box.append(node('p','没有匹配的需求，试试其他关键词或阶段。'))
+}
+function home(){
+styleFocus(false);dlg.close();closePanel();document.body.classList.remove('talking');document.body.classList.add('home')
+$('findAI').value='';$('stageHome').selectedIndex=0;txt('roster','当前对话');paintRecent();$('agentScroll').scrollTop=0
+}
+window.cowRows=()=>[...rows].sort((a,b)=>(b.ts||0)-(a.ts||0))
+window.cowReasons=['缩小范围','补全业务规则','简化操作','补充异常场景','完善验收标准']
+window.addEventListener('cowready',renderWork,{once:true})
+window.paintRecent=paintRecent;paintRecent()
+$('shell').append($('thread'),dlg)
+for(let id of ['editBox','oldBox'])$('shell').append($(id))
+const narrow=()=>innerWidth<=1100
+function talk(r){
+if(r!==undefined)cur.r=r
+closePanel()
+if(narrow()){dlg.close();document.body.classList.add('talking')}
+open(cur,undefined,false);$('reqText').focus()
+}
+roles.forEach((name,i)=>{
+let b=node('button',''),pic=document.createElement('canvas');pic.width=pic.height=34
+let tmp=g;g=pic.getContext('2d');avatar(17,32,seats[i],false);g=tmp
+b.setAttribute('aria-label',name);b.append(pic);b.onclick=()=>talk(i);$('crew').append(b)
+})
+const tabs=['概览','讨论','产品成果','交付进度','变更历史'],kinds=['PRD','业务规则','需求用例','HTML 原型'],channels=['研发 · GitLab','验收 · Jira','发布 · 人工反馈']
+const demoDocs={
+'INV-01':[2,'UC-INV-004 / 005','选中空货位时，库存明细保持 0 条。在选中标签旁提供「绑定型材」入口，预填库位号。修改原因必填，保存失败时保留输入。',[2,3]],
+'INV-02':[1,'UC-INV-001','建议同时显示已用货位数与总货位数。总数为零时显示“—”。锁定、异常和禁用的计算口径仍待确认。',[0]],
+'INV-03':[3,'UC-INV-002','原型调整说明：没有匹配项时展示空状态，保留筛选条件。重置后恢复所有分区和库存明细。',[1]],
+'INV-04':[0,'导出范围','建议区分“导出当前查询结果”和“仅导出选中记录”，导出前提示记录条数，跨页勾选规则待评审。',[1]]}
+let tab=0,shown=null,act=null
+const ws=$('workspace'),sheet=$('sheet')
+$('shell').append(sheet)
+opts('sheetCat',kinds)
+function action(label,fn,cls=''){let b=node('button',label);b.className=cls;b.onclick=fn;return b}
+function elx(tag,text,cls=''){let n=node(tag,text);n.className=cls;return n}
+function lane(...items){let a=elx('div','','lr');a.append(...items);return a}
+function tile(...items){let a=elx('section','','tile');a.append(...items);ws.append(a);return a}
+function link(u,name){let a=node('a',name+' ↗');a.href=u;a.target='_blank';a.rel='noopener';return a}
+function trail(label,body){let a=elx('article','','timeRow');a.append(node('small',label),node('p',body));ws.append(a);return a}
+function switchTab(n){tab=n;renderWork();ws.scrollTop=0}
+function eventLog(by,text){cur.ts=now();cur.messages.push({by,text,ts:cur.ts,event:true})}
+function popup(title,info,label,seed,ok,fn,cat=-1,optional=false){
+$('sheetText').parentElement.style.display=''
+$('sheetReasons')?.remove()
+txt('sheetTitle',title);txt('sheetInfo',info);txt('sheetLabel',label);txt('sheetSubmit',ok);$('sheetText').value=seed;$('sheetText').required=!optional
+$('catLabel').style.display=cat<0?'none':'block';$('sheetCat').selectedIndex=cat
+act=fn;sheet.showModal()
+}
+$('sheetForm').onsubmit=e=>{e.preventDefault();let str=$('sheetText').value.trim();if(!str&&$('sheetText').required)return;if(act(str,$('sheetCat').selectedIndex)===false)return;sheet.close();open(cur,undefined,false);ws.scrollTop=0}
+function draft(seed='',prev=null){
+popup(prev?'修订成果':'新建成果草稿',cur.id+' · '+cur.title,'拟确认的具体内容',prev?prev.body:seed,'保存草稿',(body,k)=>{
+let ver=1+cur.docs.filter(d=>d.k===k).length
+cur.docs.unshift({k,body,ver,state:'待确认',ts:now()});eventLog('保存草稿',kinds[k]+' v'+ver+'\n'+body);tab=2
+},prev?prev.k:0)}
+function decide(d,ok){
+let name=kinds[d.k]+' v'+d.ver
+function applyDecision(str){
+d.state=ok?'已确认':'已退回';d.reason=str;cur.last=name+' '+d.state;delete cur.recent
+eventLog(d.state,name+'\n'+d.body+(str?'\n说明 · '+str:''));tab=2
+}
+if(ok){applyDecision('');open(cur,undefined,false);return}
+let reasons=node('select','');reasons.id='sheetReasons'
+for(let reason of [...window.cowReasons,'自填'])reasons.add(new Option(reason,reason))
+popup('退回修改',name,'修改意见','','退回',str=>applyDecision(reasons.value==='自填'?str:reasons.value),-1,true)
+let label=$('sheetText').parentElement;label.before(reasons)
+reasons.onchange=()=>{let custom=reasons.value==='自填';label.style.display=custom?'':'none';$('sheetText').required=custom}
+reasons.onchange()
+}
+function refs(){
+let ex=demoDocs[cur.id];if(!ex)return
+let a=tile(node('h3','原始资料 · 库存看板'),node('small','本地示例与原型'))
+let box=node('div','');box.append(link(window.invData.prototype,'HTML 原型'))
+for(let idx of ex[3]){let c=window.invData.cases[idx];box.append(action(c.fields['用例 ID'],()=>openVault(0,idx)))}
+a.append(box)
+}
+function renderWork(){
+if(shown!==cur){tab=0;shown=cur;ws.scrollTop=0}
+let ex=demoDocs[cur.id]
+cur.docs??=ex?[{k:ex[0],ver:1,body:ex[2],state:'待确认',example:true}]:[]
+cur.delivery??=[]
+let latest=cur.docs.filter((d,i)=>cur.docs.findIndex(e=>e.k===d.k)===i),waiting=latest.filter(d=>d.state==='待确认')
+$('tabs').replaceChildren(...tabs.map((name,i)=>action(name+(i===2&&waiting.length?' · '+waiting.length:''),()=>switchTab(i),tab===i?'chosen':'')))
+let cp=$('checkpoint');$('progressHome').append(cp);if(cp.lastChild?.classList.contains('lr'))cp.lastChild.remove();ws.replaceChildren()
+if(tab===0){
+family()
+if(cur===inv){let start=action(s.step===3?'查看确认记录 →':'继续确认 · '+['确认需求','产品设计','试用原型'][s.step]+' →',launch,'go');start.id='launch';ws.append(start)}
+let a=$('progressHome').firstElementChild||$('checkpoint');ws.append(a)
+let controls=lane(action('继续讨论',()=>talk()),action('查看成果',()=>switchTab(2),'go right'))
+if(window.cowLaunch)controls.append(action('自动推进',()=>window.cowLaunch(cur)))
+a.append(controls)
+let card=tile(lane(node('h3','成果审核'),elx('small',waiting.length+' 项待确认','right gold')))
+for(let d of latest)card.append(lane(elx('b',kinds[d.k]+' v'+d.ver,'mint'),node('small',d.state+(d.example?' · 示例':''))),elx('p',d.body.slice(0,140)+(d.body.length>140?'…':''),'docText'))
+if(!latest.length)card.append(action('起草第一份成果',()=>draft()))
+else card.append(action(waiting.length?'查看并确认':'查看版本',()=>switchTab(2)))
+refs()
+let m=cur.messages.at(-1)
+if(m)tile(lane(node('h3','最近记录'),node('small',m.by+' · '+clock(m.ts))),node('p',m.text),action('全部讨论',()=>switchTab(1)))
+}else if(tab===1){
+tile(lane(node('b','本需求的讨论与笔记'),action('继续讨论',()=>talk(),'right go')))
+for(let m of [...cur.messages].reverse())if(!m.event&&m.by!=='进度记录')trail(m.by+' · '+clock(m.ts),m.text)
+}else if(tab===2){
+tile(lane(node('b','成果版本'),action('＋ 新建草稿',()=>draft(),'right go')))
+for(let d of cur.docs){
+let isNew=latest.includes(d),status=isNew?d.state:'历史版本 · '+d.state
+let card=tile(lane(node('b',kinds[d.k]+' v'+d.ver),node('small',clock(d.ts)),elx('small',status,'right gold')),node('p',d.body))
+if(d.reason)card.append(node('p','说明 · '+d.reason))
+let bar=lane(action(isNew?'修订草稿':'以此版起草',()=>draft('',d)))
+if(d.guide&&d.state==='待确认'&&isNew){bar.replaceChildren(action('继续确认 →',launch,'go'))}else if(d.state==='待确认'&&isNew)bar.append(action('退回修改',()=>decide(d,false)),action('确认成果',()=>decide(d,true),'go right'))
+card.append(bar)
+}
+refs()
+}else if(tab===3){
+tile(node('b','交付依据'),elx('p','手动记录','hint'))
+channels.forEach((ch,i)=>{
+let records=cur.delivery.filter(e=>e.i===i)
+let card=tile(lane(node('b',ch),action('＋ 记录反馈',()=>popup(ch,cur.id+' · '+cur.title,'填写反馈和来源，例如邮件日期或 Issue 链接','','保存记录',body=>{cur.delivery.unshift({i,body,ts:now()});eventLog(ch,body)}),'right')))
+if(!records.length)card.append(node('small',i===2?'上线待核实':'暂无记录'))
+for(let e of records)card.append(node('small',clock(e.ts)),node('p',e.body))
+})
+}else{
+let events=cur.messages.filter(m=>m.event||m.by==='进度记录'||m.by==='我的笔记').reverse()
+if(!events.length)tile(node('b','还没有变更记录'))
+for(let m of events)trail(clock(m.ts)+' · '+m.by,m.text)
+if(ex)trail('初始示例 · 库存看板',ex[1]+'　'+ex[2])
+}
+}
+
+function redraw(){
+$('sendReq').disabled=waiting.has(cur)
+txt('sendReq',waiting.has(cur)?'回复中…':'发送 ↑')
+if(cur===tea||parentOf(cur)===tea){
+let owner=[0,2,3,4,7,5,5,7,6][tea.step]
+let resume=()=>inspect(tea)
+$('review').onclick=resume;txt('review','夏日茶铺 · 查看演示')
+txt('count',tea.summary||'定价评审')
+$('flow').replaceChildren(node('strong','TEA-01'),action(roles[owner]+' · '+stepsTea[tea.step],resume,'now'))
+document.querySelectorAll('.zone').forEach((e,i)=>e.classList.toggle('now',i===owner))
+for(let p of people.slice(0,18))p.el.classList.toggle('warn',p.grp===owner&&tea.step<8)
+log=[tea.title,tea.last,stepsTea[tea.step],'本机模拟 · '+roles[owner]]
+}else if($('review').textContent.includes('夏日茶铺')){$('review').onclick=launch;officeStatus()}
+Array.from($('crew').children).forEach((b,i)=>b.classList.toggle('chosen',i===cur.r))
+$('rqPick').textContent=cur.title;$('rqPick').title=cur.title+' · 点击切换需求'
+let quick=$('quick'),head=node('section',''),btn=node('button','更新进度')
+head.className='lr';btn.className='right';btn.onclick=()=>edit(false)
+head.append(node('b',cur.summary||cur.state),node('small',clock(cur.ts)));if(!$('editReq').hidden)head.append(btn);quick.replaceChildren(head)
+if(cur!==inv)head.append(action(cur===tea?'演示':cur.parent?'查看关系':children(cur).length?'子需求':'拆分',()=>inspect(cur)))
+for(let [k,v] of [['上次',cur.last],...(cur.recent?[['讨论',cur.recent.replace('正在讨论 · ','')]]:[]),['下一步',cur.next]]){let d=node('div','');d.append(node('b',k),v||'待填写');quick.append(d)}
+let tmp=g;g=$('portrait').getContext('2d');g.clearRect(0,0,34,34);avatar(17,32,seats[cur.r],false);g=tmp
+renderWork()
+try{localStorage.setItem('cow.current',cur.id)}catch{}
+}
+$('rqPick').onclick=()=>{home();$('findAI').focus()}
+$('viewList').onclick=()=>openLedger()
+$('newSide').onclick=()=>edit(true)
+
+$('roster').textContent='需求对话'
+$('roster').onclick=()=>{if(narrow()&&document.body.classList.contains('talking'))document.body.classList.remove('talking');else talk()}
+let leave=node('button','×');leave.setAttribute('aria-label','收起对话');leave.onclick=()=>document.body.classList.remove('talking');$('newSide').after(leave)
+function fit(){document.body.classList.toggle('withRail',!narrow());leave.hidden=!narrow()}
+fit();addEventListener('resize',fit)
+window.openJob=i=>{if(i===18)return reviewTask();talk(people[i].grp)}
+document.onkeydown=e=>{if(e.key!=='Escape'||document.querySelector('dialog:modal'))return;if(narrow()&&document.body.classList.contains('talking')){document.body.classList.remove('talking');return}if(dlg.open)dlg.close();else if(!$('panel').hidden)closePanel();else document.body.classList.remove('talking')}
+const inv=rows.find(x=>x.id==='INV-04'),guideState=()=>({step:0,place:0,bound:'',why:''})
+let s=inv.guide??=guideState()
+const isGuide=()=>dlg.open&&dlg.classList.contains('focus')
+let pass=node('div','');pass.id='handoff';$('rqPick').after(pass)
+function meet(){
+let r=s.step<2?3:4
+pass.replaceChildren()
+let pic=document.createElement('canvas'),caption=node('div','')
+pic.width=pic.height=34;let old=g;g=pic.getContext('2d');avatar(17,32,seats[r],false);g=old
+caption.append(node('b',roles[r]),node('small',['确认问题与范围','确认导出规则','已接收产品设计','原型已确认'][s.step]))
+pass.append(pic,caption)
+}
+function styleFocus(on){
+dlg.classList.toggle('focus',on);$('thread').classList.toggle('guided',on);$('who').disabled=on
+txt('viewList',on?'需求列表':'需求列表')
+$('reqText').placeholder=on?'补充意见，或询问这一步…':'写下想法，或向 AI 提问…'
+txt('saveInfo',on?'自动保存 · 仅确认后进入下一步':'本机自动保存 · '+(window.cowAI||'模拟 AI'))
+}
+function guideMsg(text){inv.messages.push({by:roles[s.step<2?3:4]+' · 模拟',text,ts:now()})}
+function launch(){
+closePanel();document.body.classList.remove('talking')
+if(!s.started){guideMsg('筛选结果有 8 条，当前页 4 条，勾选了 2 条。建议把导出范围和条数写清楚，避免计划员收到错误的数据。');s.started=true}
+styleFocus(true);open(inv,s.step<2?3:4);render()
+}
+window.launchCase=launch
+function leaveGuide(listing){
+styleFocus(false);document.body.classList.remove('talking')
+if(listing){open(cur);if(narrow())dlg.classList.remove('selReq')}
+else dlg.close()
+}
+$('toRoom').onclick=()=>leaveGuide(false)
+$('toList').onclick=()=>leaveGuide(true)
+$('walkChat').onclick=()=>document.body.classList.add('talking')
+dlg.addEventListener('close',()=>{if(!dlg.open)styleFocus(false)})
+$('review').onclick=launch
+reviewTask=launch
+traceTask=()=>openLedger()
+function officeStatus(){
+stage=[2,2,3,6][s.step]
+txt('review',s.step===3?'导出 · 确认记录':'导出 · 继续确认')
+txt('count',s.step===3?'✓ 已确认':'◆ 待确认 1')
+$('flow').innerHTML='<strong>INV-04</strong>'+['确认需求','产品设计','试用原型','确认记录'].map((v,i)=>'<button onclick="launchCase()" class="'+(i<s.step?'done':i===s.step?'now':'')+'">'+(i<s.step?'✓ ':'')+v+'</button>').join(' › ')
+document.querySelectorAll('.zone').forEach((e,i)=>e.classList.toggle('now',i===(s.step<2?3:4)))
+for(let p of people.slice(0,18))p.el.classList.toggle('warn',p.grp===(s.step<2?3:4))
+log=['库存明细导出范围 · '+['确认需求','确认产品设计','试用原型','确认完成'][s.step],'点击会议室继续 INV-04','产品设计师和原型设计师共用这条需求的讨论','本地演示 · 不会写入飞书']
+}
+function milestone(back=false){
+let n=s.step
+delete cur.recent;if(n===1)autoDraft(1,designBody(),true)
+cur.state=['待确认','产品设计','原型设计','待确认'][n]
+cur.last=['重新核对库存导出范围','确认导出前展示范围和条数。','设计已确认，已交给原型设计师。','原型试用通过，已确认本次变更。'][n]
+cur.next=['确认是否明确导出范围和条数','选择默认导出范围','试用导出并确认原型','等待决定是否交付研发'][n]
+if(n===3)cur.state='原型已确认'
+eventLog(back?'返回上一步':'确认记录',cur.last)
+guideMsg([ '请重新确认变更范围。','我整理了跨页勾选和筛选变化的处理规则。请选择默认导出范围。','已接收设计，默认导出'+scope()+'。请翻页试用，下载文件核对数量。','试用通过，已记录确认结果。尚未写回飞书，也没有交付研发。'][n])
+open(cur,n<2?3:4,false);render();$('walkBody').scrollTop=0
+}
+function recordDoc(k,body){
+let pending=cur.docs.find(d=>d.k===k)
+if(pending?.guide&&pending.state==='待确认'){
+pending.state='已确认';pending.body=body;pending.ts=now()
+eventLog('已确认 · 本地演示',kinds[k]+' v'+pending.ver+'\n'+body);return
+}
+cur.docs??=[]
+let d={k,body,ver:1+cur.docs.filter(x=>x.k===k).length,state:'已确认',ts:now(),guided:true}
+cur.docs.unshift(d);eventLog('已确认 · 本地演示',kinds[k]+' v'+d.ver+'\n'+body)
+}
+const scope=()=>s.place?'跨页勾选的记录':'全部筛选结果'
+function designBody(){return '默认导出'+scope()+'。点击导出前显示范围和条数。筛选结果包含所有页，仅导出勾选时跨页保留选择。切换筛选清空勾选，无数据禁止导出。'}
+function guideReply(){
+let q=$('reqText').value.trim();if(!q)return
+cur.messages.push({by:'我',text:q,ts:now()})
+let pos=/勾选|选中/.test(q)?1:/筛选|全部/.test(q)?0:null
+trackDiscussion(q);if(s.step===1&&pos!==null&&!/[?？]$/.test(q)){s.place=pos;autoDraft(1,designBody(),true);guideMsg('已调整为默认导出'+scope()+'。请核对右侧规则。')}
+else guideMsg(['本次只确认导出范围是否清楚，下一步选择默认范围。','现在默认导出'+scope()+'。可以输入“默认勾选”或“默认全部筛选结果”。','试试翻到第二页再勾选一条，核对导出数量。','演示结果已记录在本机。'][s.step])
+cur.draft='';cur.ts=now();open(cur,undefined,false);render()
+}
+const samples=Array.from({length:12},(_,i)=>['B-'+String(i+1).padStart(2,'0'),'P-'+(24001+i),i<8?'S-2405':'S-2406',['Q235','Q355'][i%2]])
+function render(){
+let n=s.step
+$('walkSteps').innerHTML=['确认需求','产品设计','试用原型','确认记录'].map((label,i)=>'<div class="step '+(i<n?'done':i===n?'active':'')+'"><span class="num">'+(i<n?'✓':i+1)+'</span>'+label+'</div>').join('<div class="line"></div>')
+meet();officeStatus()
+let head='<div class="code">INV-04　 /　 库存明细导出范围</div><h1>'+['点「导出」后，文件里有几条？','选一个默认导出范围','试一次跨页导出','导出规则已确认'][n]+'</h1><p class="lead">'+['模拟需求 · 仓库人员要把某个船号的库存发给计划员，导出前希望看清范围。','两种方式都保留。选中的方案会成为原型打开时的默认值。','模拟数据共 12 条。可以改船号、翻页和勾选，下载 CSV 核对内容。','这是本次模拟评审的结果，尚未写回飞书或交付研发。'][n]+'</p>'
+let c=''
+if(!n)c='<div class="card"><div class="bar row"><b>现有入口 · 场景还原</b><span class="right">库存明细</span></div><div class="board"><div class="row"><span class="binTag">船号　S-2405</span><small>第 1 / 2 页</small><span class="right fake">导出 Excel</span><span class="fake">批量导出</span></div><div class="metrics">'+['8 条|符合筛选','4 条|当前页显示','2 条|已勾选'].map(v=>'<div><strong>'+v.split('|')[0]+'</strong><small>'+v.split('|')[1]+'</small></div>').join('')+'</div></div></div><div class="tip"><b>需要你确认</b><br>把两个含义不明确的按钮改为一个导出入口，明确显示“导出筛选结果 8 条”或“导出勾选记录 2 条”。</div><p><small>现有原型包含两个导出按钮。数字和业务场景为模拟，原 PRD 样例未规定导出规则。</small></p>'
+if(n===1)c='<div class="card"><div class="bar">库存看板　 /　 规则修改草稿</div><div class="diff"><div class="minus">原入口　导出 Excel、批量导出，未明确范围。</div><div class="plus">新入口　默认导出'+scope()+'，按钮显示条数。</div></div></div><h2>默认选哪一种？</h2><div class="row">'+['全部筛选结果','跨页勾选的记录'].map((v,i)=>'<button class="'+(s.place===i?'primary':'')+'" onclick="placeButton('+i+')">'+(s.place===i?'✓ ':'')+v+'</button>').join('')+'</div><div class="card">'+['翻页保留已勾选的记录，导出时合并所有页。','更换船号后清空勾选，避免混入其他船号的数据。','没有可导出记录时，禁用导出按钮。'].map(x=>'<div class="item"><b>✓</b>'+x+'</div>').join('')+'</div>'
+if(n===2){
+let filtered=samples.filter(x=>!s.ship||x[2]===s.ship),total=Math.ceil(filtered.length/4),data=s.mode?filtered.filter(x=>s.ids.includes(x[0])):filtered
+c='<div class="card"><div class="bar row">库存明细 <small class="right">可交互原型</small></div><div class="board"><div class="row"><select aria-label="筛选船号" id="ship"><option value="">全部船号</option><option>S-2405</option><option>S-2406</option></select><select id="mode" aria-label="选择导出范围"><option>全部筛选结果</option><option>仅勾选记录</option></select><button id="exportBtn" class="primary right" '+(!data.length?'disabled':'')+'>导出 '+data.length+' 条 ↓</button></div><table><thead><tr><th></th><th>库位</th><th>型材编码</th><th>船号</th><th>材质</th></tr></thead><tbody>'+filtered.slice(4*s.page,4*s.page+4).map(x=>'<tr><td><input type="checkbox" aria-label="勾选 '+x[0]+'" value="'+x[0]+'" '+(s.ids.includes(x[0])?'checked':'')+'></td>'+x.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="row"><small>共 '+filtered.length+' 条 · 勾选 '+s.ids.length+' 条</small><button id="leftPage" class="right" '+(!s.page?'disabled':'')+'>‹</button>'+(s.page+1)+' / '+total+'<button id="rightPage" '+(s.page+1===total?'disabled':'')+'>›</button></div></div></div>'+(s.result?'<div class="tip good">已生成 CSV　'+s.result+'</div>':'<div class="tip">试用建议　选择「仅勾选记录」，翻到第 2 页再勾选 1 条，导出数量应从 2 变成 3。</div>')
+$('walkBody').innerHTML=head+c
+$('ship').value=s.ship;$('mode').selectedIndex=s.mode
+function update(){s.result='';render()}
+$('ship').onchange=e=>{s.ship=e.target.value;s.ids=[];s.page=0;update()}
+$('mode').onchange=e=>{s.mode=e.target.selectedIndex;update()}
+$('walkBody').querySelectorAll('input').forEach(e=>e.onchange=()=>{s.ids=e.checked?[...s.ids,e.value]:s.ids.filter(x=>x!==e.value);update()})
+$('leftPage').onclick=()=>{s.page--;render()};$('rightPage').onclick=()=>{s.page++;render()}
+$('exportBtn').onclick=()=>{let csv='\ufeff库位,型材编码,船号,材质\r\n'+data.map(x=>x.join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='INV-04-'+data.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);s.result=(s.ship||'全部船号')+' · '+(s.mode?'仅勾选':'全部筛选结果')+' · '+data.length+' 条';render()}
+}
+if(n===3)c='<div class="card">'+[['需求范围','导出前明确显示数据范围与条数。'],['产品设计师 · 规则已确认',designBody()],['原型设计师 · 试用结果',s.result]].map(([a,b])=>'<div class="item"><b>✓</b><div><strong>'+a+'</strong><p>'+b+'</p></div></div>').join('')+'</div><div class="tip good">已保存至 INV-04 的产品成果与变更历史。</div>'
+if(n!==2)$('walkBody').innerHTML=head+c
+if(n===3)$('walkBody').append(action('再演示一次',()=>{s=inv.guide=guideState();s.started=true;milestone(true)}))
+$('prev').hidden=n===0||n===3;$('next').disabled=n===2&&!s.result
+$('next').textContent=['确认需求，查看改法 →','确认设计，交给原型设计师 →','确认原型 →','查看需求列表'][n]
+$('hint').textContent=['仅确认需求范围','下一步切换协作角色',s.result?'请核对下载文件':'请先试用导出','本机演示'][n]
+save()
+}
+window.placeButton=k=>{s.place=k;autoDraft(1,designBody(),true);cur.recent="草稿 · 默认导出"+scope();cur.ts=now();open(cur,undefined,false);render()}
+$('next').onclick=()=>{
+if(s.step===3){$('reqSearch').value='';$('reqFilter').selectedIndex=0;leaveGuide(true);switchTab(4);return}
+if(s.step===1){cur.docs=cur.docs.filter(d=>!(d.example&&d.state==='待确认'));recordDoc(1,designBody());Object.assign(s,{mode:s.place,page:0,ids:['B-01','B-03'],ship:'S-2405',result:''})}
+if(s.step===2)recordDoc(3,'库存导出试用 · '+s.result)
+s.step++;milestone()
+}
+$('prev').onclick=()=>{s.step--;milestone(true)}
+officeStatus()
+try{if(!location.hash||location.hash==='#ledger')cur=rows.find(x=>x.id===localStorage.getItem('cow.current'))||(cur.ts?cur:inv)}catch{}
+open(cur,undefined,false)
+if(location.hash==='#chat')talk(2)
+
+phases.forEach(v=>$('stageHome').add(new Option(v,v)))
+$('findAI').oninput=$('stageHome').onchange=()=>{paintRecent();$('agentScroll').scrollTop=0}
+$('createHome').onclick=()=>window.cowNew?window.cowNew():edit(true)
+$('returnHome').onclick=home
+$('currentHome').onclick=()=>talk()
+$('roster').onclick=()=>document.body.classList.contains('home')?talk():home()
+$('fold').onclick=()=>{document.body.classList.remove('home');txt('roster','首页')}
+if(!location.hash||location.hash==='#home')home()
+if(location.hash==='#ledger'||location.hash.startsWith('#req-'))open(cur);if(location.hash==='#confirm')launch();addEventListener('hashchange',()=>{if(location.hash==='#confirm')launch()})
+})()
+</script>
+<style>
+#thread.guided{background:#1c1d20;border-color:#393a3c}
+#ledger.focus[open]{background:#18191c}
+#thread.guided #rqPick,#thread.guided #viewList,#ledger.focus #walkNav button,#ledger.focus #walkBody select{background:#27282c;border-color:#3b3c41;color:#ededef}
+#thread.guided #records article{margin:5px 0 14px}
+#thread.guided #records article p{margin-bottom:0}
+#thread.guided #compose #who,#thread.guided #compose canvas{display:none}
+#thread.guided #compose .lr:before{content:'本地模拟';font-size:12px;color:#aaa}
+</style><style>body.home #agents{display:flex!important;background:#1c1d20;z-index:31}
+body.home #thread,#agents #seeAll,#agents #fold,#agents .filtering>:not(.recent){display:none!important}
+#agents #createHome{background:#a5ebd3;color:#182822;padding:8px 13px;border-radius:9px;font-weight:600}
+#agents #findAI,#agents #stageHome{background:#292a2e;border:1px solid #393b40;border-radius:8px;color:#eee;font-size:12px;height:36px}
+#agents #stageHome{width:92px;flex:none;padding:0 5px}
+#agents .cap b{font-size:13px;color:#eeeeef}
+#agents #currentHome{color:#afcfc7;display:block;width:100%;padding:3px 5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#agents #teamGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 0}
+#agents #teamGrid button{font-size:11px;white-space:nowrap;color:#e8e8eb}
+#agents #teamGrid canvas{width:42px;image-rendering:pixelated}
+#agents #teamGrid small{padding:2px 5px;max-width:100%;background:#303136;color:#bdbfc6}
+#agents .talk.active{background:#2c3032}
+#agents .talk{color:#efeff0;padding:12px 7px;gap:9px}
+#agents .talk span{background:#303637;color:#aad8ca;font-size:11px;padding:4px 6px;border-radius:6px}
+#agents .talk b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#agents .talk time{margin-left:6px}
+#agents .talk p{-webkit-line-clamp:1}
+#agents #talkList>p{font-size:13px;color:#bcbcc3}
+#thread #rqPick{text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#thread #rqPick:after{content:'切换';float:right;font-size:12px;color:#adcac3}
+@media(max-width:1100px){body.home #agents{width:100%;padding:0 max(14px,calc(50vw - 260px))}#agents #fold{display:block!important;color:#ccc}}
+body.home #agents{animation:none}
+</style>
+<style>
+#agents #teaStart{width:100%;border:1px solid #80623d;background:#392f24;color:#ffd18a;border-radius:10px;font-weight:bold;padding:12px 4px;margin:8px 0}
+#agents #teaStart:hover{background:#51402c}
+#ledger .tile.mango{background:linear-gradient(115deg,#392e20,#262423);border:1px solid #866339;padding:18px}
+#ledger .mango h3{font-size:19px;margin:12px 0}
+#ledger .mango p{color:#efddc3;line-height:1.6;margin:8px 0}
+#ledger .mango button.go{background:#ffca76;color:#342314;border-color:#ffca76;font-weight:bold}
+#ledger .mango button:disabled{opacity:.48;cursor:default}
+#ledger .tile .lr{margin:7px 0}
+#ledger .tile :is(button,select){max-width:100%;overflow-wrap:anywhere}
+#ledger .tile button{white-space:normal}
+</style>
+<script>
+if(location.protocol==='http:'||location.protocol==='https:'){
+  const link=document.createElement('link'),script=document.createElement('script')
+  link.rel='stylesheet';link.href='/static/command-center.css'
+  script.src='/static/command-center.js'
+  document.head.append(link,script)
+}
+</script></body></html>

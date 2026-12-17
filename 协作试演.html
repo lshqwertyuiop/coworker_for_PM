@@ -1,0 +1,106 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coworker · 自动协作试演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#173e34;font:15px/1.7 "Microsoft YaHei",sans-serif}main,header>div{max-width:1080px;margin:auto;padding:0 24px}header{background:#123f36;color:white}header>div,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div{height:68px}header b{font:700 21px Georgia}header span{font-size:13px;color:#b3dbca}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #c7d5cb;color:inherit;background:white;border-radius:8px;padding:8px 16px}button:hover{box-shadow:0 0 0 3px #90bea866}button:disabled{opacity:.45;cursor:default}header button{margin-left:auto;background:transparent;border-color:#588478;font-size:13px}h1{font-size:clamp(24px,4vw,36px);margin:5px 0}h2{font-size:21px;margin:8px 0}h3{margin:0 0 12px;font-size:16px}p{margin:6px 0 16px}small,.muted{color:#587268;font-size:13px}.tag{font-size:12px;letter-spacing:1px;font-weight:700;color:#94601a;background:#fff0c8;border-radius:6px;padding:4px 9px}.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:start}section{background:#fff;border:1px solid #dce3db;border-radius:15px;padding:22px;margin-bottom:18px}.decision{border-top:4px solid #d59c38}.primary{background:#19624e;border-color:#19624e;color:white}.track{display:flex;gap:6px;margin:22px 0}.track div{flex:1;border-top:4px solid #d8dfd6;padding-top:7px;color:#65776d;font-size:13px}.track .done{border-color:#25705a;color:#185241}.track .here{border-color:#dfa035;color:#885000;font-weight:bold}.item,label{display:block;border-top:1px solid #e5e9e3;padding:11px 0}.item span{float:right;color:#935a13;font-size:13px}.item small,label small{display:block}.log{padding:0 0 14px 16px;border-left:1px solid #cbded1;position:relative;font-size:14px}.log:before{content:'';position:absolute;left:-5px;top:7px;border-radius:50%;background:#358469;width:9px;height:9px}.log b{display:block}input{accent-color:#19624e;width:16px;height:16px;vertical-align:middle}label{cursor:pointer}summary{cursor:pointer;font-weight:bold}details{margin:10px 0 16px}footer{padding:8px 0 30px;color:#65776d;font-size:13px}main{padding-top:28px}@media(max-width:720px){.grid{display:block}section{padding:16px}main,header>div{padding-left:14px;padding-right:14px}header span{display:none}.track div{font-size:12px}button{padding:7px 10px}}
+</style>
+<header><div><b>Coworker</b><span>产品工作台　/　自动协作试演</span><button onclick="reset()">从头试演</button></div></header>
+<main><small>TEA-01　 /　 夏日茶铺　 ·　 虚构数据</small><h1>夏季新品「杨枝甘露」上市</h1>
+<div class="muted">自动接力已开启　·　只显示需要你决定的事项和可核验的结果</div>
+<div id="app" aria-live="polite"></div>
+<footer>独立交互示意 · 预设事件即时演算，刷新重置。不会读写台账、调用模型或发送消息。</footer></main>
+<script>
+const names=['配方与甜度','杯型与定价','小程序上架','店员操作卡']
+let step,price,approved,change,logs,revision,paused
+const log=(who,what)=>logs.unshift([who,what])
+function reset(){
+step=0;price=0;approved=[];change='';revision=0;paused=false;logs=[]
+log('信息采集助手','从店长例会提取上市目标，保留两条价格来源。')
+log('产品知识助手','查过历史定价记录，没有本季有效批复。')
+log('需求分析师','识别价格冲突，建议按四个可独立验收的成果拆分。')
+log('需求管理员','把定价和拆分合为一次评审，等待你决定。')
+render()
+}
+function choose(n){
+price=n;step=1
+log('你','确认大杯 ¥'+n+'，同意拆成四条子需求。')
+log('产品设计师','起草配方和定价规则，生成操作卡。')
+log('原型设计师','根据候选规则制作点单预览，等待上游确认。')
+log('产品验收助手','补齐甜度、价格和售罄边界用例。')
+render()
+}
+function approve(){
+const selected=[...document.querySelectorAll('input:checked')].map(x=>+x.value)
+for(const i of selected){
+ if(!approved.includes(i)&&(!i||approved.includes(i===2?1:0)))approved.push(i)
+}
+log('你','本次确认 '+selected.filter(i=>approved.includes(i)).map(i=>names[i]).join('、')+'。')
+if(approved.length===4){
+ step=2;log('研发协作助手','冻结四份已确认版本，生成交付清单，未外发。')
+ log('需求分析师','收到试饮反馈，零糖影响配方与小程序。基于成本不变且操作卡引用配方的假设，另两项继续。')
+}else log('需求管理员','未通过的依赖仍在等待。已确认项可继续准备交付。')
+render()
+}
+function revise(){
+revision++;log('产品验收助手','退回小程序草稿，要求补充售罄时的提示。')
+log('原型设计师','仅修订小程序预览，增加「已售罄，无法下单」。其他成果保留。');render()
+}
+function decide(type){
+change=type;log('你',type+' · 零糖版')
+if(type==='调整当前版本'){
+ step=3;log('产品设计师 → 原型设计师','保留原版，生成配方 v2、点单页新草稿和零糖用例。')
+}else{
+ log('需求管理员',type==='纳入下一版本'?'新增下一版本候选项 CHG-01，关联原始试饮意见。':'暂缓 CHG-01，保留原因「本期暂不排入」，下次规划时提醒。')
+ verify()
+}
+render()
+}
+function verify(){
+ if(step===3)log('你','确认配方和点单页变更，更新本期交付版本。')
+ step=4
+ log('产品验收助手','模拟收到测试构建，发现售罄后仍可提交。记录缺陷并等待修复。')
+ log('研发协作助手','模拟收到修复构建，触发原失败用例和价格回归。')
+ log('产品验收助手','模拟复测通过。核对配方启用、价格生效、操作卡签收三份凭证。')
+ log('需求管理员','小程序 Issue 已关闭，仍缺真实订单凭证。')
+ render()
+}
+function finish(){step=5;log('研发协作助手','模拟收到本店小程序支付成功订单 #001，商品、渠道和当前版本匹配。');log('产品知识助手','归档决策、版本与凭证，父需求自动汇总为 4/4。');render()}
+function render(){
+ const zero=change==='调整当前版本'
+ const docs=['芒果、椰奶、西米。三分糖、半糖、全糖'+(zero?'、零糖':'')+'。','中杯 ¥12 · 大杯 ¥'+price+'。依赖配方成本。','选杯型和甜度，价格联动。售罄时禁止下单。'+(revision?' 显示「已售罄，无法下单」。':'')+(zero?' 增加零糖选项。':''),'引用生效配方，列出制作和交杯步骤。无需页面原型。']
+ const items=names.map((name,i)=>{
+ const state=!step?'拟拆分':step===1?approved.includes(i)?'已确认':'待确认':step===3&&[0,2].includes(i)?'变更待确认':step>=4?step===4&&i===2?'缺首单凭证':'已核实上线':'已确认'
+ return '<div class="item"><span>'+state+'</span><b>0'+(i+1)+'　'+name+'</b><small>'+(step?docs[i]:['确定原料和甜度','依赖 01 的成本','依赖 02 的价格及 01 的甜度','依赖 01 的配方'][i])+'</small></div>'}).join('')
+ let title,desc,buttons='',extra=''
+ if(step===0){
+ title='大杯定多少钱？是否按下方四项拆分？'
+ desc='门店群建议 18 元，区域经理要求统一 16 元。建议采用区域统一价。选价同时确认拆分范围。'
+ buttons='<button class="primary" onclick="choose(16)">采用 ¥16 并确认拆分</button><button onclick="choose(18)">采用 ¥18 并确认拆分</button>'
+ }else if(step===1){
+ title='核对本期成果，按需分批确认'
+ desc='已自动生成四项摘要。可取消勾选，未确认的依赖不会自动通过。'
+ extra=names.map((n,i)=>approved.includes(i)?'':'<label><input type="checkbox" checked value="'+i+'" onchange="check()"> '+n+'<small>'+docs[i]+'</small></label>').join('')
+ buttons='<button class="primary" id="approve" onclick="approve()">确认勾选项</button>'+(!approved.includes(2)&&!revision?'<button onclick="revise()">退回小程序补售罄提示</button>':'')
+ }else if(step===2){
+ title='试饮会上提出零糖版，要改本期吗？'
+ desc='影响配方、点单页及其用例。假设成本不变，店员操作卡直接引用生效配方。定价和操作卡可继续。'
+ buttons=['纳入下一版本','调整当前版本','暂缓'].map((n,i)=>'<button class="'+(i?'':'primary')+'" onclick="decide(this.textContent)">'+n+'</button>').join('')
+ }else if(step===3){
+ title='只复核两处变化'
+ desc='配方增加零糖，点单页同步新增选项。新增用例检查零糖可下单且价格仍为 ¥'+price+'。之前确认的版本仍可追溯。'
+ buttons='<button class="primary" onclick="verify()">确认这两项变更</button>'
+ }else if(step===4){
+ title='部分上线 3/4 · 无需审批'
+ desc='小程序已通过复测，Issue 已关闭。约定以本店该商品的首笔小程序支付成功订单为准，当前还缺这条证据。'
+ buttons='<button class="primary" onclick="finish()">模拟收到小程序首单</button>'
+ }else{title='已上线 4/4';desc='订单 #001 已匹配。决策和交付版本已归档。';buttons='<button onclick="reset()">试另一条路径</button>'}
+ document.getElementById('app').innerHTML='<div class="track">'+['范围','成果','变更','复核','上线核实','归档'].map((n,i)=>'<div class="'+(step===i?'here':step>i?'done':'')+'">'+(i===3&&step>3&&!zero?'复核跳过':n)+'</div>').join('')+'</div><div class="grid"><div><section class="decision"><span class="tag">'+(step<4?'等你决定':step===4?'等待凭证':'已完成')+'</span><h2>'+title+'</h2><p>'+desc+'</p>'+extra+'<div class="row">'+buttons+'</div></section><section><h3>'+(step?'四项成果':'建议拆分范围')+'</h3>'+items+(change?'<div class="item"><b>CHG-01　零糖版</b><small>'+change+(change==='暂缓'?' · 下次规划时提醒':change==='纳入下一版本'?' · 已列入下期候选':' · 仅更新两项')+'</small></div>':'')+'</section></div><section><h3>协作记录　<small>最新在前</small></h3>'+logs.map(([w,t])=>'<div class="log"><b>'+w+'</b>'+t+'</div>').join('')+'</section></div>'
+ if(step===1)check()
+}
+function check(){
+ const ids=[...approved,...[...document.querySelectorAll('input:checked')].map(x=>+x.value)]
+ const invalid=ids.some(i=>i&&!ids.includes(i===2?1:0))
+ const b=document.getElementById('approve');b.disabled=invalid||ids.length===approved.length
+ b.textContent=invalid?'请先勾选上游依赖':'确认勾选项（'+(ids.length-approved.length)+'）'
+}
+reset()
+</script></html>
